@@ -312,6 +312,156 @@
       background: var(--color-bg-subtle);
     }
 
+    /* ── App Header ── */
+    .app-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 16px; height: 48px;
+      background: var(--color-bg); border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+    }
+    /* (dark header removed — use global dark mode toggle instead) */
+    .app-header-logo {
+      font-size: 14px; font-weight: 600; letter-spacing: -0.02em;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .app-header-nav {
+      display: flex; align-items: center; gap: 2px; margin-left: 8px;
+    }
+    .app-header-nav-item {
+      padding: 6px 10px; border-radius: var(--radius-md); font-size: 13px;
+      color: var(--color-text-secondary); cursor: pointer; transition: all 0.1s;
+      white-space: nowrap; background: none; border: none; font-family: inherit;
+    }
+    .app-header-nav-item:hover { background: var(--color-bg-muted); color: var(--color-text); }
+    .app-header-nav-item.active { background: var(--color-accent-subtle); color: var(--color-accent); font-weight: 500; }
+    .app-header-spacer { flex: 1; }
+    .app-header-search {
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: var(--radius-md);
+      border: 1px solid var(--color-border); background: var(--color-bg-subtle);
+      font-size: 12px; color: var(--color-text-tertiary); cursor: pointer;
+      white-space: nowrap;
+    }
+    .app-header-icon {
+      width: 32px; height: 32px; border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px; transition: background 0.1s;
+      background: none; border: none; position: relative;
+    }
+    .app-header-icon:hover { background: var(--color-bg-muted); }
+    .app-header-badge-dot {
+      position: absolute; top: 4px; right: 4px; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--color-danger);
+      border: 2px solid var(--color-bg);
+    }
+
+    /* ── Tree ── */
+    .tree { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+    .tree ul { list-style: none; margin: 0; padding: 0 0 0 20px; }
+    .tree li { position: relative; }
+    .tree-item {
+      display: flex; align-items: center; gap: 6px;
+      padding: 4px 8px; border-radius: var(--radius-md); cursor: pointer;
+      color: var(--color-text); transition: background 0.1s; user-select: none;
+    }
+    .tree-item:hover { background: var(--color-bg-muted); }
+    .tree-item.selected { background: var(--color-accent-subtle); color: var(--color-accent); }
+    .tree-icon { flex-shrink: 0; font-size: 14px; width: 16px; text-align: center; }
+    .tree-icon-folder { color: var(--color-warning); }
+    .tree-icon-file { color: var(--color-text-tertiary); }
+    .tree-icon-img { color: var(--color-success); }
+    .tree-icon-config { color: var(--color-text-secondary); }
+    .tree-chevron {
+      flex-shrink: 0; width: 14px; font-size: 10px; color: var(--color-text-tertiary);
+      cursor: pointer; text-align: center; transition: transform 0.15s;
+    }
+    .tree-chevron.open { transform: rotate(90deg); }
+    .tree-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tree-meta { font-size: 11px; color: var(--color-text-tertiary); font-family: var(--font-mono); white-space: nowrap; }
+    .tree-branch { display: none; }
+    .tree-branch.open { display: block; }
+    .tree-guide {
+      position: absolute; left: 17px; top: 28px; bottom: 4px;
+      width: 1px; background: var(--color-border);
+    }
+
+    /* ── Drawer ── */
+    .drawer-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3);
+      z-index: 200; transition: opacity 0.2s;
+    }
+    .drawer-overlay.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; width: 360px; height: 100%;
+      background: var(--color-bg);
+      box-shadow: var(--shadow-lg); z-index: 201;
+      display: flex; flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+    .drawer.right { right: 0; border-left: 1px solid var(--color-border); transform: translateX(100%); }
+    .drawer.left { left: 0; border-right: 1px solid var(--color-border); transform: translateX(-100%); }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header {
+      padding: 16px; border-bottom: 1px solid var(--color-border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-title { font-size: 14px; font-weight: 600; color: var(--color-text); }
+    .drawer-close {
+      background: none; border: none; cursor: pointer; color: var(--color-text-tertiary);
+      font-size: 18px; padding: 0; line-height: 1;
+    }
+    .drawer-close:hover { color: var(--color-text); }
+    .drawer-body { flex: 1; padding: 16px; overflow-y: auto; }
+    .drawer-footer {
+      padding: 12px 16px; border-top: 1px solid var(--color-border);
+      background: var(--color-bg-subtle); display: flex; gap: 8px; justify-content: flex-end;
+    }
+
+    /* ── Sidebar demo ── */
+    .sidebar-demo {
+      background: var(--color-bg-subtle); border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .sidebar-header {
+      padding: 12px 14px; border-bottom: 1px solid var(--color-border);
+      font-size: 11px; font-weight: 600; color: var(--color-text-tertiary);
+      letter-spacing: 0.05em; text-transform: uppercase;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sidebar-body { padding: 8px; }
+    .sidebar-section-title {
+      font-size: 10px; font-weight: 600; color: var(--color-text-tertiary);
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 8px 4px;
+    }
+    .sidebar-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 8px; border-radius: var(--radius-md); cursor: pointer;
+      font-size: 13px; color: var(--color-text-secondary); transition: all 0.1s;
+    }
+    .sidebar-item:hover { background: var(--color-bg-muted); color: var(--color-text); }
+    .sidebar-item.active { background: var(--color-accent-subtle); color: var(--color-accent); font-weight: 500; }
+    .sidebar-item-icon { width: 16px; text-align: center; font-size: 14px; flex-shrink: 0; }
+    .sidebar-item-badge {
+      margin-left: auto; font-size: 10px; font-weight: 600;
+      padding: 1px 6px; border-radius: var(--radius-full);
+      background: var(--color-accent); color: #fff;
+    }
+
+    /* ── Dark Mode Toggle ── */
+    .dark-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: var(--radius-md); font-size: 12px; font-weight: 500;
+      border: 1px solid var(--color-border); background: var(--color-bg);
+      color: var(--color-text-secondary); cursor: pointer; font-family: inherit;
+      transition: all 0.15s; white-space: nowrap; margin-left: auto;
+    }
+    .dark-toggle:hover { background: var(--color-bg-subtle); }
+    .dark-toggle.active {
+      background: var(--color-text); color: var(--color-bg);
+      border-color: transparent;
+    }
+
     /* ── Palette Switcher ── */
     .palette-switcher {
       position: sticky; top: 0; z-index: 100;
@@ -350,6 +500,7 @@
   <!-- ── Palette Switcher ── -->
   <div class="palette-switcher" id="palette-switcher">
     <span class="palette-switcher-label">Palette</span>
+    <!-- palette chips are injected by JS here -->
   </div>
 
   <!-- ════════════════════════════════════════ -->
@@ -864,6 +1015,62 @@
 
   </div>
 
+  <!-- ── App Header ── -->
+  <div class="section">
+    <div class="section-title">App Header</div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+
+      <!-- Light header -->
+      <div class="app-header">
+        <span class="app-header-logo" style="color:var(--color-text);">&#9671; Palmux</span>
+        <nav class="app-header-nav">
+          <button class="app-header-nav-item active">ダッシュボード</button>
+          <button class="app-header-nav-item">プロジェクト</button>
+          <button class="app-header-nav-item">メンバー</button>
+          <button class="app-header-nav-item">設定</button>
+        </nav>
+        <div class="app-header-spacer"></div>
+        <div class="app-header-search">
+          <span>&#128269;</span> 検索...
+          <span class="kbd" style="margin-left:8px;font-size:10px;">&#8984;K</span>
+        </div>
+        <button class="app-header-icon" style="color:var(--color-text-secondary);">
+          &#128276;
+          <span class="app-header-badge-dot"></span>
+        </button>
+        <div class="tooltip-wrap">
+          <div class="avatar avatar-28">TJ</div>
+          <div class="tooltip-content">TJSTKM</div>
+        </div>
+      </div>
+
+      <!-- Minimal header -->
+      <div class="app-header" style="justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="app-header-logo" style="color:var(--color-accent);">&#9671; App</span>
+          <div class="breadcrumb">
+            <span class="breadcrumb-item">ホーム</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-item">プロジェクト</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-item current">設定</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="app-header-icon" style="color:var(--color-text-secondary);">&#9881;</button>
+          <button class="app-header-icon" style="color:var(--color-text-secondary);">
+            &#128276;
+          </button>
+          <div class="tooltip-wrap">
+            <div class="avatar avatar-28">TJ</div>
+            <div class="tooltip-content">TJSTKM</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- ── Divider ── -->
   <div class="section" style="margin-top:var(--space-6);">
     <div class="section-title">Divider</div>
@@ -922,73 +1129,518 @@
     </div>
   </div>
 
+  <!-- ── File Tree / Sidebar / Drawer ── -->
+  <div class="section">
+    <div class="section-title">Tree / Sidebar / Drawer</div>
+    <div class="two-col">
+
+      <!-- File Tree -->
+      <div class="card">
+        <div class="card-header">File Explorer</div>
+        <div class="card-body" style="padding:8px;">
+          <ul class="tree">
+            <li style="position:relative;">
+              <div class="tree-guide"></div>
+              <div class="tree-item" onclick="toggleBranch(this)">
+                <span class="tree-chevron open">&#9654;</span>
+                <span class="tree-icon tree-icon-folder">&#128193;</span>
+                <span class="tree-name">src</span>
+              </div>
+              <ul class="tree-branch open">
+                <li style="position:relative;">
+                  <div class="tree-guide"></div>
+                  <div class="tree-item" onclick="toggleBranch(this)">
+                    <span class="tree-chevron open">&#9654;</span>
+                    <span class="tree-icon tree-icon-folder">&#128193;</span>
+                    <span class="tree-name">components</span>
+                  </div>
+                  <ul class="tree-branch open">
+                    <li><div class="tree-item selected">
+                      <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                      <span class="tree-icon tree-icon-file">&#128196;</span>
+                      <span class="tree-name">Button.tsx</span>
+                      <span class="tree-meta">2.1 KB</span>
+                    </div></li>
+                    <li><div class="tree-item">
+                      <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                      <span class="tree-icon tree-icon-file">&#128196;</span>
+                      <span class="tree-name">Card.tsx</span>
+                      <span class="tree-meta">1.8 KB</span>
+                    </div></li>
+                    <li><div class="tree-item">
+                      <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                      <span class="tree-icon tree-icon-file">&#128196;</span>
+                      <span class="tree-name">Input.tsx</span>
+                      <span class="tree-meta">3.4 KB</span>
+                    </div></li>
+                    <li><div class="tree-item">
+                      <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                      <span class="tree-icon tree-icon-file">&#128196;</span>
+                      <span class="tree-name">Table.tsx</span>
+                      <span class="tree-meta">4.2 KB</span>
+                    </div></li>
+                  </ul>
+                </li>
+                <li style="position:relative;">
+                  <div class="tree-guide"></div>
+                  <div class="tree-item" onclick="toggleBranch(this)">
+                    <span class="tree-chevron">&#9654;</span>
+                    <span class="tree-icon tree-icon-folder">&#128193;</span>
+                    <span class="tree-name">hooks</span>
+                  </div>
+                  <ul class="tree-branch">
+                    <li><div class="tree-item">
+                      <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                      <span class="tree-icon tree-icon-file">&#128196;</span>
+                      <span class="tree-name">useAuth.ts</span>
+                      <span class="tree-meta">1.2 KB</span>
+                    </div></li>
+                    <li><div class="tree-item">
+                      <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                      <span class="tree-icon tree-icon-file">&#128196;</span>
+                      <span class="tree-name">useTheme.ts</span>
+                      <span class="tree-meta">0.8 KB</span>
+                    </div></li>
+                  </ul>
+                </li>
+                <li style="position:relative;">
+                  <div class="tree-guide"></div>
+                  <div class="tree-item" onclick="toggleBranch(this)">
+                    <span class="tree-chevron">&#9654;</span>
+                    <span class="tree-icon tree-icon-folder">&#128193;</span>
+                    <span class="tree-name">assets</span>
+                  </div>
+                  <ul class="tree-branch">
+                    <li><div class="tree-item">
+                      <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                      <span class="tree-icon tree-icon-img">&#127912;</span>
+                      <span class="tree-name">logo.svg</span>
+                      <span class="tree-meta">2.0 KB</span>
+                    </div></li>
+                    <li><div class="tree-item">
+                      <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                      <span class="tree-icon tree-icon-img">&#127912;</span>
+                      <span class="tree-name">favicon.png</span>
+                      <span class="tree-meta">4.8 KB</span>
+                    </div></li>
+                  </ul>
+                </li>
+                <li><div class="tree-item">
+                  <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                  <span class="tree-icon tree-icon-file">&#128196;</span>
+                  <span class="tree-name">App.tsx</span>
+                  <span class="tree-meta">1.5 KB</span>
+                </div></li>
+                <li><div class="tree-item">
+                  <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                  <span class="tree-icon tree-icon-file">&#128196;</span>
+                  <span class="tree-name">main.tsx</span>
+                  <span class="tree-meta">0.4 KB</span>
+                </div></li>
+              </ul>
+            </li>
+            <li><div class="tree-item">
+              <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+              <span class="tree-icon tree-icon-config">&#9881;</span>
+              <span class="tree-name">package.json</span>
+              <span class="tree-meta">1.1 KB</span>
+            </div></li>
+            <li><div class="tree-item">
+              <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+              <span class="tree-icon tree-icon-config">&#9881;</span>
+              <span class="tree-name">tsconfig.json</span>
+              <span class="tree-meta">0.6 KB</span>
+            </div></li>
+            <li><div class="tree-item">
+              <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+              <span class="tree-icon tree-icon-file">&#128196;</span>
+              <span class="tree-name">README.md</span>
+              <span class="tree-meta">2.3 KB</span>
+            </div></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigation -->
+      <div class="stack">
+        <div class="sidebar-demo">
+          <div class="sidebar-header">
+            <span>Palmux</span>
+            <span style="font-size:14px;cursor:pointer;">&#9776;</span>
+          </div>
+          <div class="sidebar-body">
+            <div class="sidebar-section-title">General</div>
+            <div class="sidebar-item active">
+              <span class="sidebar-item-icon">&#9711;</span>
+              <span>ダッシュボード</span>
+            </div>
+            <div class="sidebar-item">
+              <span class="sidebar-item-icon">&#128202;</span>
+              <span>アナリティクス</span>
+              <span class="sidebar-item-badge">3</span>
+            </div>
+            <div class="sidebar-item">
+              <span class="sidebar-item-icon">&#128196;</span>
+              <span>ファイル</span>
+            </div>
+            <div class="sidebar-item">
+              <span class="sidebar-item-icon">&#128101;</span>
+              <span>メンバー</span>
+            </div>
+            <div class="sidebar-section-title">System</div>
+            <div class="sidebar-item">
+              <span class="sidebar-item-icon">&#9881;</span>
+              <span>設定</span>
+            </div>
+            <div class="sidebar-item">
+              <span class="sidebar-item-icon">&#128274;</span>
+              <span>セキュリティ</span>
+            </div>
+            <div class="sidebar-item">
+              <span class="sidebar-item-icon">&#128276;</span>
+              <span>通知</span>
+              <span class="sidebar-item-badge" style="background:var(--color-danger);">5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer triggers -->
+        <div class="card">
+          <div class="card-header">Drawer</div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <p style="margin:0;font-size:13px;color:var(--color-text-secondary);">
+              オーバーレイ付きスライドパネル。左右・固定に対応。
+            </p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="openDrawer('drawer-right')">右ドロワー</button>
+              <button class="btn btn-secondary btn-sm" onclick="openDrawer('drawer-left')">左ドロワー</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pinned drawer demo -->
+        <div class="card">
+          <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;">
+            <span>Pinned Drawer</span>
+            <button class="btn btn-sm" style="padding:3px 8px;font-size:11px;background:var(--color-bg-muted);color:var(--color-text-secondary);border-color:var(--color-border);" onclick="togglePin()" id="pin-btn">&#128204; Pin</button>
+          </div>
+          <div class="card-body">
+            <p style="margin:0 0 8px;font-size:12px;color:var(--color-text-secondary);">
+              固定するとオーバーレイなしでコンテンツと並列表示。サイドバーとして常駐可。
+            </p>
+            <button class="btn btn-secondary btn-sm" onclick="openDrawer('drawer-pinnable')">固定可ドロワーを開く</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Drawer: Right -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+  <div class="drawer right" id="drawer-right">
+    <div class="drawer-header">
+      <span class="drawer-title">サーバー詳細</span>
+      <button class="drawer-close" onclick="closeDrawer();">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div>
+          <div class="form-label">ステータス</div>
+          <span class="badge badge-success">Running</span>
+        </div>
+        <div class="divider"><div class="divider-line"></div></div>
+        <div>
+          <label class="form-label">ホスト名</label>
+          <input class="input" type="text" value="prod-web-01">
+        </div>
+        <div>
+          <label class="form-label">インスタンスタイプ</label>
+          <div class="select-wrap">
+            <select class="select">
+              <option>Small (2 vCPU / 4 GB)</option>
+              <option selected>Medium (4 vCPU / 8 GB)</option>
+              <option>Large (8 vCPU / 16 GB)</option>
+            </select>
+            <div class="select-arrow">&#9660;</div>
+          </div>
+        </div>
+        <div>
+          <label class="form-label">メモ</label>
+          <textarea class="textarea" rows="3">本番APIサーバー。月次メンテナンス対象。</textarea>
+        </div>
+        <div class="divider"><div class="divider-line"></div></div>
+        <div>
+          <div class="form-label" style="margin-bottom:6px;">タグ</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="tag tag-accent">production <button class="tag-close" onclick="this.parentElement.remove();">&times;</button></span>
+            <span class="tag tag-accent">api <button class="tag-close" onclick="this.parentElement.remove();">&times;</button></span>
+            <span class="tag tag-accent">monitored <button class="tag-close" onclick="this.parentElement.remove();">&times;</button></span>
+          </div>
+        </div>
+        <div class="divider"><div class="divider-line"></div></div>
+        <div>
+          <div class="form-label" style="margin-bottom:6px;">リソース使用状況</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div>
+              <div class="progress-label"><span style="color:var(--color-text-secondary);">CPU</span><span style="color:var(--color-text-tertiary);">34%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:34%;background:var(--color-accent);"></div></div>
+            </div>
+            <div>
+              <div class="progress-label"><span style="color:var(--color-text-secondary);">メモリ</span><span style="color:var(--color-text-tertiary);">68%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:68%;background:var(--color-warning);"></div></div>
+            </div>
+            <div>
+              <div class="progress-label"><span style="color:var(--color-text-secondary);">ストレージ</span><span style="color:var(--color-text-tertiary);">52%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:52%;background:var(--color-success);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn btn-secondary btn-sm" onclick="closeDrawer();">キャンセル</button>
+      <button class="btn btn-primary btn-sm" onclick="closeDrawer();">保存</button>
+    </div>
+  </div>
+
+  <!-- Drawer: Left -->
+  <div class="drawer left" id="drawer-left">
+    <div class="drawer-header">
+      <span class="drawer-title">ナビゲーション</span>
+      <button class="drawer-close" onclick="closeDrawer();">&times;</button>
+    </div>
+    <div class="drawer-body" style="padding:8px;">
+      <div class="sidebar-section-title">General</div>
+      <div class="sidebar-item active">
+        <span class="sidebar-item-icon">&#9711;</span>
+        <span>ダッシュボード</span>
+      </div>
+      <div class="sidebar-item">
+        <span class="sidebar-item-icon">&#128202;</span>
+        <span>アナリティクス</span>
+        <span class="sidebar-item-badge">3</span>
+      </div>
+      <div class="sidebar-item">
+        <span class="sidebar-item-icon">&#128196;</span>
+        <span>ファイル</span>
+      </div>
+      <div class="sidebar-item">
+        <span class="sidebar-item-icon">&#128101;</span>
+        <span>メンバー</span>
+      </div>
+      <div class="divider" style="margin:8px 0;"><div class="divider-line"></div></div>
+      <div class="sidebar-section-title">System</div>
+      <div class="sidebar-item">
+        <span class="sidebar-item-icon">&#9881;</span>
+        <span>設定</span>
+      </div>
+      <div class="sidebar-item">
+        <span class="sidebar-item-icon">&#128274;</span>
+        <span>セキュリティ</span>
+      </div>
+      <div class="sidebar-item">
+        <span class="sidebar-item-icon">&#128276;</span>
+        <span>通知</span>
+        <span class="sidebar-item-badge" style="background:var(--color-danger);">5</span>
+      </div>
+      <div class="divider" style="margin:8px 0;"><div class="divider-line"></div></div>
+      <div class="sidebar-section-title">Projects</div>
+      <div class="sidebar-item">
+        <span class="sidebar-item-icon">&#128230;</span>
+        <span>Palmux</span>
+      </div>
+      <div class="sidebar-item">
+        <span class="sidebar-item-icon">&#128230;</span>
+        <span>Fileshelf</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer: Pinnable (left) -->
+  <div class="drawer left" id="drawer-pinnable" style="width:280px;">
+    <div class="drawer-header">
+      <span class="drawer-title">エクスプローラー</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="drawer-close" onclick="togglePin()" id="pin-icon" title="固定する" style="font-size:14px;">&#128204;</button>
+        <button class="drawer-close" onclick="closeDrawer();">&times;</button>
+      </div>
+    </div>
+    <div class="drawer-body" style="padding:8px;">
+      <ul class="tree">
+        <li style="position:relative;">
+          <div class="tree-guide"></div>
+          <div class="tree-item" onclick="toggleBranch(this)">
+            <span class="tree-chevron open">&#9654;</span>
+            <span class="tree-icon tree-icon-folder">&#128193;</span>
+            <span class="tree-name">src</span>
+          </div>
+          <ul class="tree-branch open">
+            <li style="position:relative;">
+              <div class="tree-guide"></div>
+              <div class="tree-item" onclick="toggleBranch(this)">
+                <span class="tree-chevron open">&#9654;</span>
+                <span class="tree-icon tree-icon-folder">&#128193;</span>
+                <span class="tree-name">components</span>
+              </div>
+              <ul class="tree-branch open">
+                <li><div class="tree-item selected">
+                  <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                  <span class="tree-icon tree-icon-file">&#128196;</span>
+                  <span class="tree-name">Button.tsx</span>
+                </div></li>
+                <li><div class="tree-item">
+                  <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                  <span class="tree-icon tree-icon-file">&#128196;</span>
+                  <span class="tree-name">Card.tsx</span>
+                </div></li>
+                <li><div class="tree-item">
+                  <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+                  <span class="tree-icon tree-icon-file">&#128196;</span>
+                  <span class="tree-name">Input.tsx</span>
+                </div></li>
+              </ul>
+            </li>
+            <li><div class="tree-item">
+              <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+              <span class="tree-icon tree-icon-file">&#128196;</span>
+              <span class="tree-name">App.tsx</span>
+            </div></li>
+            <li><div class="tree-item">
+              <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+              <span class="tree-icon tree-icon-file">&#128196;</span>
+              <span class="tree-name">main.tsx</span>
+            </div></li>
+          </ul>
+        </li>
+        <li><div class="tree-item">
+          <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+          <span class="tree-icon tree-icon-config">&#9881;</span>
+          <span class="tree-name">package.json</span>
+        </div></li>
+        <li><div class="tree-item">
+          <span class="tree-chevron" style="visibility:hidden;">&#9654;</span>
+          <span class="tree-icon tree-icon-file">&#128196;</span>
+          <span class="tree-name">README.md</span>
+        </div></li>
+      </ul>
+    </div>
+  </div>
+
   <script>
     var palettes = {
       indigo: {
         name: 'Indigo', desc: 'Indigo — シャープ・モダン',
-        bg: '#ffffff', bgSubtle: '#f8f9fc', bgMuted: '#f0f1f5',
-        border: '#e2e4ec', borderStrong: '#c8ccd8',
-        text: '#1a1b2e', textSecondary: '#5c5f7a', textTertiary: '#9295aa',
-        accent: '#4f6ee6', accentHover: '#3d5bd4', accentSubtle: '#eef1fd', accentBorder: '#bcc6f0',
-        success: '#2e9e6e', successSubtle: '#ebf7f2', successBorder: '#a0d8c0',
-        warning: '#d4940a', warningSubtle: '#fdf4dc', warningBorder: '#e8cc70',
-        danger: '#dc4444', dangerSubtle: '#fdecec', dangerBorder: '#e8a0a0',
+        light: {
+          bg: '#ffffff', bgSubtle: '#f8f9fc', bgMuted: '#f0f1f5',
+          border: '#e2e4ec', borderStrong: '#c8ccd8',
+          text: '#1a1b2e', textSecondary: '#5c5f7a', textTertiary: '#9295aa',
+          accent: '#4f6ee6', accentHover: '#3d5bd4', accentSubtle: '#eef1fd', accentBorder: '#bcc6f0',
+          success: '#2e9e6e', successSubtle: '#ebf7f2', successBorder: '#a0d8c0',
+          warning: '#d4940a', warningSubtle: '#fdf4dc', warningBorder: '#e8cc70',
+          danger: '#dc4444', dangerSubtle: '#fdecec', dangerBorder: '#e8a0a0',
+        },
+        dark: {
+          bg: '#141520', bgSubtle: '#1c1d2e', bgMuted: '#252638',
+          border: '#33354a', borderStrong: '#484b66',
+          text: '#e4e5f0', textSecondary: '#a0a3ba', textTertiary: '#6e7190',
+          accent: '#6b86f0', accentHover: '#8da0f5', accentSubtle: '#1e2248', accentBorder: '#2e3468',
+          success: '#4cc88e', successSubtle: '#162e22', successBorder: '#1e4030',
+          warning: '#f0b040', warningSubtle: '#2e2510', warningBorder: '#4a3a18',
+          danger: '#f06060', dangerSubtle: '#301818', dangerBorder: '#4a2020',
+        },
       },
       google: {
         name: 'Google Blue', desc: 'Google Blue — Material Design',
-        bg: '#ffffff', bgSubtle: '#f8f9fa', bgMuted: '#f1f3f4',
-        border: '#dadce0', borderStrong: '#bdc1c6',
-        text: '#202124', textSecondary: '#5f6368', textTertiary: '#9aa0a6',
-        accent: '#1a73e8', accentHover: '#1765cc', accentSubtle: '#e8f0fe', accentBorder: '#aecbfa',
-        success: '#1e8e3e', successSubtle: '#e6f4ea', successBorder: '#a8dab5',
-        warning: '#f9ab00', warningSubtle: '#fef7e0', warningBorder: '#fde293',
-        danger: '#d93025', dangerSubtle: '#fce8e6', dangerBorder: '#f5b7b1',
+        light: {
+          bg: '#ffffff', bgSubtle: '#f8f9fa', bgMuted: '#f1f3f4',
+          border: '#dadce0', borderStrong: '#bdc1c6',
+          text: '#202124', textSecondary: '#5f6368', textTertiary: '#9aa0a6',
+          accent: '#1a73e8', accentHover: '#1765cc', accentSubtle: '#e8f0fe', accentBorder: '#aecbfa',
+          success: '#1e8e3e', successSubtle: '#e6f4ea', successBorder: '#a8dab5',
+          warning: '#f9ab00', warningSubtle: '#fef7e0', warningBorder: '#fde293',
+          danger: '#d93025', dangerSubtle: '#fce8e6', dangerBorder: '#f5b7b1',
+        },
+        dark: {
+          bg: '#1f1f1f', bgSubtle: '#292929', bgMuted: '#333333',
+          border: '#444444', borderStrong: '#5a5a5a',
+          text: '#e8eaed', textSecondary: '#9aa0a6', textTertiary: '#6e7278',
+          accent: '#8ab4f8', accentHover: '#a8c7fa', accentSubtle: '#1a2744', accentBorder: '#264070',
+          success: '#81c995', successSubtle: '#1a2e20', successBorder: '#264030',
+          warning: '#fdd663', warningSubtle: '#332b10', warningBorder: '#4a3e18',
+          danger: '#f28b82', dangerSubtle: '#301a18', dangerBorder: '#4a2420',
+        },
       },
       meta: {
         name: 'Meta Blue', desc: 'Meta Blue — Facebook/Meta',
-        bg: '#ffffff', bgSubtle: '#f5f6f7', bgMuted: '#ebedf0',
-        border: '#dddfe2', borderStrong: '#bec3c9',
-        text: '#1c1e21', textSecondary: '#606770', textTertiary: '#8a8d91',
-        accent: '#1877f2', accentHover: '#1466d4', accentSubtle: '#e7f3ff', accentBorder: '#a3d0fb',
-        success: '#31a24c', successSubtle: '#e9f7ed', successBorder: '#a8dbb5',
-        warning: '#f0960a', warningSubtle: '#fef4dc', warningBorder: '#fad980',
-        danger: '#e4363a', dangerSubtle: '#fdebeb', dangerBorder: '#f5aaac',
+        light: {
+          bg: '#ffffff', bgSubtle: '#f5f6f7', bgMuted: '#ebedf0',
+          border: '#dddfe2', borderStrong: '#bec3c9',
+          text: '#1c1e21', textSecondary: '#606770', textTertiary: '#8a8d91',
+          accent: '#1877f2', accentHover: '#1466d4', accentSubtle: '#e7f3ff', accentBorder: '#a3d0fb',
+          success: '#31a24c', successSubtle: '#e9f7ed', successBorder: '#a8dbb5',
+          warning: '#f0960a', warningSubtle: '#fef4dc', warningBorder: '#fad980',
+          danger: '#e4363a', dangerSubtle: '#fdebeb', dangerBorder: '#f5aaac',
+        },
+        dark: {
+          bg: '#18191a', bgSubtle: '#242526', bgMuted: '#3a3b3c',
+          border: '#3e4042', borderStrong: '#555759',
+          text: '#e4e6eb', textSecondary: '#b0b3b8', textTertiary: '#6e7074',
+          accent: '#4599ff', accentHover: '#6bb3ff', accentSubtle: '#1a2d44', accentBorder: '#244878',
+          success: '#5cd87a', successSubtle: '#1a2e20', successBorder: '#244030',
+          warning: '#f5b342', warningSubtle: '#2e2510', warningBorder: '#4a3a18',
+          danger: '#f25c5c', dangerSubtle: '#301818', dangerBorder: '#4a2020',
+        },
       },
       vmware: {
         name: 'VMware', desc: 'VMware — Clarity Design',
-        bg: '#ffffff', bgSubtle: '#fafafa', bgMuted: '#eeeeee',
-        border: '#d7d7d7', borderStrong: '#b3b3b3',
-        text: '#313131', textSecondary: '#565656', textTertiary: '#9a9a9a',
-        accent: '#0079b8', accentHover: '#006a9e', accentSubtle: '#e1f1f6', accentBorder: '#89cbdf',
-        success: '#318700', successSubtle: '#dff0d0', successBorder: '#a6d98a',
-        warning: '#efc006', warningSubtle: '#fefbe0', warningBorder: '#f5e580',
-        danger: '#c92100', dangerSubtle: '#f5dbd9', dangerBorder: '#ebaa9e',
+        light: {
+          bg: '#ffffff', bgSubtle: '#fafafa', bgMuted: '#eeeeee',
+          border: '#d7d7d7', borderStrong: '#b3b3b3',
+          text: '#313131', textSecondary: '#565656', textTertiary: '#9a9a9a',
+          accent: '#0079b8', accentHover: '#006a9e', accentSubtle: '#e1f1f6', accentBorder: '#89cbdf',
+          success: '#318700', successSubtle: '#dff0d0', successBorder: '#a6d98a',
+          warning: '#efc006', warningSubtle: '#fefbe0', warningBorder: '#f5e580',
+          danger: '#c92100', dangerSubtle: '#f5dbd9', dangerBorder: '#ebaa9e',
+        },
+        dark: {
+          bg: '#1b1b1b', bgSubtle: '#252525', bgMuted: '#333333',
+          border: '#434343', borderStrong: '#5a5a5a',
+          text: '#e0e0e0', textSecondary: '#a0a0a0', textTertiary: '#707070',
+          accent: '#49afd9', accentHover: '#6dc2e6', accentSubtle: '#142830', accentBorder: '#1e4050',
+          success: '#60b515', successSubtle: '#1c2e10', successBorder: '#2a4418',
+          warning: '#f5d63d', warningSubtle: '#2e2b10', warningBorder: '#4a4218',
+          danger: '#f54f47', dangerSubtle: '#301410', dangerBorder: '#4a1e18',
+        },
       },
     };
 
     var swatchMap = {
-      bg:             { name: 'bg',              varName: '--color-bg' },
-      bgSubtle:       { name: 'bg-subtle',       varName: '--color-bg-subtle' },
-      bgMuted:        { name: 'bg-muted',        varName: '--color-bg-muted' },
-      border:         { name: 'border',          varName: '--color-border' },
-      borderStrong:   { name: 'border-strong',   varName: '--color-border-strong' },
-      text:           { name: 'text',            varName: '--color-text' },
-      textSecondary:  { name: 'text-secondary',  varName: '--color-text-secondary' },
-      textTertiary:   { name: 'text-tertiary',   varName: '--color-text-tertiary' },
-      accent:         { name: 'accent',          varName: '--color-accent' },
-      accentHover:    { name: 'accent-hover',    varName: '--color-accent-hover' },
-      accentSubtle:   { name: 'accent-subtle',   varName: '--color-accent-subtle' },
-      accentBorder:   { name: 'accent-border',   varName: '--color-accent-border' },
-      success:        { name: 'success',         varName: '--color-success' },
-      successSubtle:  { name: 'success-subtle',  varName: '--color-success-subtle' },
-      successBorder:  { name: 'success-border',  varName: '--color-success-border' },
-      warning:        { name: 'warning',         varName: '--color-warning' },
-      warningSubtle:  { name: 'warning-subtle',  varName: '--color-warning-subtle' },
-      warningBorder:  { name: 'warning-border',  varName: '--color-warning-border' },
-      danger:         { name: 'danger',          varName: '--color-danger' },
-      dangerSubtle:   { name: 'danger-subtle',   varName: '--color-danger-subtle' },
-      dangerBorder:   { name: 'danger-border',   varName: '--color-danger-border' },
+      bg:             { varName: '--color-bg' },
+      bgSubtle:       { varName: '--color-bg-subtle' },
+      bgMuted:        { varName: '--color-bg-muted' },
+      border:         { varName: '--color-border' },
+      borderStrong:   { varName: '--color-border-strong' },
+      text:           { varName: '--color-text' },
+      textSecondary:  { varName: '--color-text-secondary' },
+      textTertiary:   { varName: '--color-text-tertiary' },
+      accent:         { varName: '--color-accent' },
+      accentHover:    { varName: '--color-accent-hover' },
+      accentSubtle:   { varName: '--color-accent-subtle' },
+      accentBorder:   { varName: '--color-accent-border' },
+      success:        { varName: '--color-success' },
+      successSubtle:  { varName: '--color-success-subtle' },
+      successBorder:  { varName: '--color-success-border' },
+      warning:        { varName: '--color-warning' },
+      warningSubtle:  { varName: '--color-warning-subtle' },
+      warningBorder:  { varName: '--color-warning-border' },
+      danger:         { varName: '--color-danger' },
+      dangerSubtle:   { varName: '--color-danger-subtle' },
+      dangerBorder:   { varName: '--color-danger-border' },
     };
+
+    var currentPalette = 'meta';
+    var isDark = false;
 
     // Build switcher buttons
     var switcher = document.getElementById('palette-switcher');
@@ -997,45 +1649,56 @@
       var btn = document.createElement('button');
       btn.className = 'palette-chip';
       btn.dataset.palette = id;
-      btn.innerHTML = '<span class="chip-dot" style="background:' + p.accent + ';"></span>' + p.name;
+      btn.innerHTML = '<span class="chip-dot" style="background:' + p.light.accent + ';"></span>' + p.name;
       btn.addEventListener('click', function() { switchPalette(id); });
       switcher.appendChild(btn);
     });
 
-    function switchPalette(id) {
-      var p = palettes[id];
+    // Dark mode toggle
+    var darkBtn = document.createElement('button');
+    darkBtn.className = 'dark-toggle';
+    darkBtn.id = 'dark-toggle';
+    darkBtn.innerHTML = '&#9789; Dark';
+    darkBtn.addEventListener('click', function() { toggleDarkMode(); });
+    switcher.appendChild(darkBtn);
+
+    function applyColors(colors) {
       var root = document.documentElement;
-
-      // Apply CSS variables
       Object.keys(swatchMap).forEach(function(key) {
-        if (p[key]) root.style.setProperty(swatchMap[key].varName, p[key]);
+        if (colors[key]) root.style.setProperty(swatchMap[key].varName, colors[key]);
       });
-
-      // Also update chart colors to match
-      root.style.setProperty('--color-chart-blue', p.accent);
-      root.style.setProperty('--color-chart-green', p.success);
-      root.style.setProperty('--color-chart-amber', p.warning);
-      root.style.setProperty('--color-chart-red', p.danger);
+      root.style.setProperty('--color-chart-blue', colors.accent);
+      root.style.setProperty('--color-chart-green', colors.success);
+      root.style.setProperty('--color-chart-amber', colors.warning);
+      root.style.setProperty('--color-chart-red', colors.danger);
 
       // Update swatch display values
       document.querySelectorAll('[data-swatch]').forEach(function(el) {
         var key = el.dataset.swatch;
-        if (p[key]) {
+        if (colors[key]) {
           var colorEl = el.querySelector('.swatch-color');
           var valueEl = el.querySelector('.swatch-value');
-          if (colorEl) colorEl.style.background = p[key];
-          if (valueEl) valueEl.textContent = p[key];
+          if (colorEl) colorEl.style.background = colors[key];
+          if (valueEl) valueEl.textContent = colors[key];
         }
       });
+    }
+
+    function switchPalette(id) {
+      currentPalette = id;
+      var p = palettes[id];
+      var colors = isDark ? p.dark : p.light;
+      applyColors(colors);
 
       // Update subtitle
-      document.getElementById('palette-desc').textContent = p.desc + ' / Geist + Noto Sans JP';
+      var mode = isDark ? ' (Dark)' : '';
+      document.getElementById('palette-desc').textContent = p.desc + mode + ' / Geist + Noto Sans JP';
 
       // Update active button
       document.querySelectorAll('.palette-chip').forEach(function(btn) {
         if (btn.dataset.palette === id) {
           btn.classList.add('active');
-          btn.style.background = p.accent;
+          btn.style.background = colors.accent;
           btn.style.borderColor = 'transparent';
         } else {
           btn.classList.remove('active');
@@ -1045,8 +1708,98 @@
       });
     }
 
-    // Default: Meta Blue
+    function toggleDarkMode() {
+      isDark = !isDark;
+      var btn = document.getElementById('dark-toggle');
+      if (isDark) {
+        btn.innerHTML = '&#9728; Light';
+        btn.classList.add('active');
+      } else {
+        btn.innerHTML = '&#9789; Dark';
+        btn.classList.remove('active');
+      }
+      switchPalette(currentPalette);
+    }
+
+    // Default: Meta Blue, Light
     switchPalette('meta');
+
+    function toggleBranch(el) {
+      var chevron = el.querySelector('.tree-chevron');
+      var branch = el.nextElementSibling;
+      if (branch && branch.classList.contains('tree-branch')) {
+        branch.classList.toggle('open');
+        chevron.classList.toggle('open');
+      }
+    }
+
+    var activeDrawer = null;
+    var pinnedDrawer = false;
+
+    function openDrawer(id) {
+      closeDrawer();
+      activeDrawer = id;
+      var el = document.getElementById(id);
+      if (!pinnedDrawer || id !== 'drawer-pinnable') {
+        document.getElementById('drawer-overlay').classList.add('open');
+      }
+      el.classList.add('open');
+      if (id === 'drawer-pinnable' && pinnedDrawer) {
+        applyPin(true);
+      }
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-overlay').classList.remove('open');
+      document.querySelectorAll('.drawer').forEach(function(d) {
+        if (pinnedDrawer && d.id === 'drawer-pinnable') return;
+        d.classList.remove('open');
+      });
+      if (!pinnedDrawer) activeDrawer = null;
+    }
+
+    function togglePin() {
+      pinnedDrawer = !pinnedDrawer;
+      var el = document.getElementById('drawer-pinnable');
+      var btn = document.getElementById('pin-btn');
+      var icon = document.getElementById('pin-icon');
+
+      if (pinnedDrawer) {
+        el.classList.add('open');
+        applyPin(true);
+        btn.innerHTML = '&#128204; Unpin';
+        btn.style.background = 'var(--color-accent-subtle)';
+        btn.style.color = 'var(--color-accent)';
+        btn.style.borderColor = 'var(--color-accent-border)';
+        icon.style.color = 'var(--color-accent)';
+        document.getElementById('drawer-overlay').classList.remove('open');
+      } else {
+        applyPin(false);
+        el.classList.remove('open');
+        btn.innerHTML = '&#128204; Pin';
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+        icon.style.color = '';
+        activeDrawer = null;
+      }
+    }
+
+    function applyPin(on) {
+      var el = document.getElementById('drawer-pinnable');
+      if (on) {
+        el.style.position = 'fixed';
+        el.style.boxShadow = 'none';
+        el.style.borderRight = '1px solid var(--color-border)';
+        document.body.style.marginLeft = '280px';
+        document.body.style.transition = 'margin-left 0.25s ease';
+      } else {
+        el.style.position = '';
+        el.style.boxShadow = '';
+        el.style.borderRight = '';
+        document.body.style.marginLeft = '';
+      }
+    }
 
     function updateSlider(id, value, unit, max) {
       max = max || 100;
