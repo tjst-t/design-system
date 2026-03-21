@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Fog Palette</title>
+  <link rel="stylesheet" href="/tokens/design-tokens.css">
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    body { margin: 0; padding: var(--space-5); }
+
+    .page-header { margin-bottom: var(--space-6); }
+    .page-title { font-size: 20px; font-weight: 600; letter-spacing: -0.03em; color: var(--color-text); }
+    .page-subtitle { font-size: 12px; color: var(--color-text-tertiary); margin-top: 2px; }
+
+    .section { margin-bottom: var(--space-6); }
+    .section-title {
+      font-size: 11px; font-weight: 600; color: var(--color-text-tertiary);
+      letter-spacing: 0.07em; text-transform: uppercase;
+      margin-bottom: 14px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    /* ── Swatch ── */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3); }
+    .swatch { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+    .swatch-color { height: 48px; }
+    .swatch-info { padding: 8px 10px; }
+    .swatch-name { font-size: 11px; font-weight: 500; color: var(--color-text); }
+    .swatch-value { font-size: 10px; color: var(--color-text-tertiary); font-family: var(--font-mono); margin-top: 1px; }
+
+    /* ── Layout ── */
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+    .demo-row:last-child { margin-bottom: 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .three-col { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+    .stack { display: flex; flex-direction: column; gap: 20px; }
+
+    /* ── Spacing Demo ── */
+    .spacing-grid { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); }
+    .spacing-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .spacing-block { background: var(--color-accent-subtle); border: 1px solid var(--color-accent-border); border-radius: var(--radius-sm); }
+    .spacing-label { font-size: 10px; color: var(--color-text-tertiary); font-family: var(--font-mono); }
+
+    /* ── Radius Demo ── */
+    .radius-grid { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+    .radius-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .radius-block { width: 48px; height: 48px; background: var(--color-accent-subtle); border: 1px solid var(--color-accent-border); }
+    .radius-label { font-size: 10px; color: var(--color-text-tertiary); font-family: var(--font-mono); }
+
+    /* ── Shadow Demo ── */
+    .shadow-grid { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+    .shadow-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .shadow-block { width: 100px; height: 64px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+    .shadow-label { font-size: 10px; color: var(--color-text-tertiary); font-family: var(--font-mono); }
+
+    /* ── Typography Demo ── */
+    .type-list { display: flex; flex-direction: column; gap: var(--space-3); }
+    .type-item { display: flex; align-items: baseline; gap: var(--space-4); }
+    .type-label { flex-shrink: 0; width: 90px; font-size: 10px; font-family: var(--font-mono); color: var(--color-text-tertiary); }
+    .type-heading-l { font-size: 20px; font-weight: 600; letter-spacing: -0.03em; }
+    .type-heading-m { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+    .type-heading-s { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .type-body { font-size: 13px; font-weight: 400; }
+    .type-body-small { font-size: 12px; font-weight: 400; }
+    .type-label-text { font-size: 11px; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; color: var(--color-text-tertiary); }
+    .type-mono { font-size: 12px; font-family: var(--font-mono); }
+
+    /* ── Outline Button ── */
+    .btn-outline {
+      background: transparent; color: var(--color-accent);
+      border-color: var(--color-accent-border);
+    }
+    .btn-outline:hover { background: var(--color-accent-subtle); }
+
+    /* ── Disabled ── */
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ── Toggle ── */
+    .toggle { position: relative; width: 36px; height: 20px; border-radius: 9999px; border: none; cursor: pointer; transition: background 0.18s; padding: 0; }
+    .toggle.on { background: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-subtle); }
+    .toggle.off { background: var(--color-border); box-shadow: none; }
+    .toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+    .toggle-sm { width: 28px; height: 16px; }
+    .toggle-knob {
+      position: absolute; top: 3px; width: 14px; height: 14px; border-radius: 50%;
+      background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); transition: left 0.18s;
+    }
+    .toggle.on .toggle-knob { left: 19px; }
+    .toggle.off .toggle-knob { left: 3px; }
+    .toggle-sm .toggle-knob { width: 10px; height: 10px; }
+    .toggle-sm.on .toggle-knob { left: 15px; }
+    .toggle-sm.off .toggle-knob { left: 3px; }
+
+    /* ── Checkbox ── */
+    .checkbox-wrap { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .checkbox-wrap.disabled { opacity: 0.45; cursor: not-allowed; }
+    .checkbox-box {
+      width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
+      border: 1.5px solid var(--color-border-strong);
+      background: var(--color-bg);
+      display: flex; align-items: center; justify-content: center; transition: all 0.12s;
+    }
+    .checkbox-box.checked { border-color: var(--color-accent); background: var(--color-accent); }
+    .checkbox-box.indeterminate { border-color: var(--color-accent); background: var(--color-accent); }
+    .checkbox-label { font-size: 13px; color: var(--color-text); }
+
+    /* ── Radio ── */
+    .radio-wrap { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .radio-box {
+      width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid var(--color-border-strong);
+      background: var(--color-bg);
+      display: flex; align-items: center; justify-content: center; transition: all 0.12s;
+    }
+    .radio-box.checked { border-color: var(--color-accent); }
+    .radio-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
+    .radio-label { font-size: 13px; color: var(--color-text); }
+
+    /* ── Slider ── */
+    .slider-wrap { position: relative; height: 20px; display: flex; align-items: center; }
+    .slider-track { position: relative; flex: 1; height: 4px; border-radius: 9999px; background: var(--color-bg-muted); border: 1px solid var(--color-border); }
+    .slider-fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--color-accent); border-radius: 9999px; }
+    .slider-thumb {
+      position: absolute; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--color-bg); border: 2px solid var(--color-accent);
+      box-shadow: var(--shadow-sm); pointer-events: none; top: 50%; transform: translateY(-50%);
+    }
+    .slider-input { position: absolute; width: 100%; height: 20px; opacity: 0; cursor: pointer; margin: 0; -webkit-appearance: none; appearance: none; }
+
+    /* ── Select ── */
+    .select-wrap { position: relative; }
+    .select {
+      width: 100%; padding: 7px 32px 7px 10px; font-size: 13px; border-radius: var(--radius-md);
+      border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text);
+      outline: none; font-family: inherit; cursor: pointer; appearance: none;
+      transition: all 0.12s;
+    }
+    .select:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-subtle); }
+    .select-arrow { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--color-text-tertiary); font-size: 10px; }
+
+    /* ── Textarea ── */
+    .textarea {
+      padding: 7px 10px; font-size: 13px; border-radius: var(--radius-md);
+      border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text);
+      outline: none; font-family: inherit; resize: vertical; line-height: 1.6;
+      transition: all 0.12s; width: 100%;
+    }
+    .textarea:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-subtle); }
+
+    /* ── Input with prefix/suffix ── */
+    .input-group {
+      display: flex; align-items: center; border-radius: var(--radius-md);
+      border: 1px solid var(--color-border); background: var(--color-bg);
+      overflow: hidden; transition: all 0.12s;
+    }
+    .input-group:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-subtle); }
+    .input-group.error { border-color: var(--color-danger); }
+    .input-group.error:focus-within { box-shadow: none; }
+    .input-group .input { border: none; border-radius: 0; }
+    .input-group .input:focus { box-shadow: none; }
+    .input-addon {
+      padding: 0 10px; font-size: 13px; color: var(--color-text-tertiary);
+      background: var(--color-bg-subtle); align-self: stretch; display: flex; align-items: center;
+      white-space: nowrap;
+    }
+    .input-addon-left { border-right: 1px solid var(--color-border); }
+    .input-addon-right { border-left: 1px solid var(--color-border); font-size: 12px; }
+
+    /* ── Form label / hint ── */
+    .form-label { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 5px; display: block; }
+    .form-hint { font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; }
+    .form-error { font-size: 11px; color: var(--color-danger); margin-top: 4px; }
+
+    /* ── Tag ── */
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+      border-radius: var(--radius-sm); font-size: 12px; font-weight: 500;
+      border: 1px solid transparent;
+    }
+    .tag-default { background: var(--color-bg-muted); color: var(--color-text-secondary); border-color: var(--color-border); }
+    .tag-accent { background: var(--color-accent-subtle); color: var(--color-accent); border-color: var(--color-accent-border); }
+    .tag-close {
+      background: none; border: none; cursor: pointer; padding: 0 1px;
+      font-size: 12px; line-height: 1; font-family: inherit; opacity: 0.5; color: inherit;
+    }
+    .tag-close:hover { opacity: 1; }
+
+    /* ── Progress ── */
+    .progress-track {
+      height: 6px; border-radius: 9999px;
+      background: var(--color-bg-muted); border: 1px solid var(--color-border); overflow: hidden;
+    }
+    .progress-track.sm { height: 4px; }
+    .progress-track.lg { height: 10px; }
+    .progress-fill { height: 100%; border-radius: 9999px; transition: width 0.3s ease; }
+    .progress-label {
+      display: flex; justify-content: space-between; margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    /* ── Alert ── */
+    .alert {
+      border-radius: var(--radius-lg); padding: 12px 14px;
+      display: flex; gap: 10px; align-items: flex-start;
+      border: 1px solid;
+    }
+    .alert-default { background: var(--color-bg-subtle); border-color: var(--color-border); }
+    .alert-success { background: var(--color-success-subtle); border-color: var(--color-success-border); }
+    .alert-warning { background: var(--color-warning-subtle); border-color: var(--color-warning-border); }
+    .alert-danger { background: var(--color-danger-subtle); border-color: var(--color-danger-border); }
+    .alert-accent { background: var(--color-accent-subtle); border-color: var(--color-accent-border); }
+    .alert-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+    .alert-default .alert-icon { color: var(--color-text); }
+    .alert-success .alert-icon { color: var(--color-success); }
+    .alert-warning .alert-icon { color: var(--color-warning); }
+    .alert-danger .alert-icon { color: var(--color-danger); }
+    .alert-accent .alert-icon { color: var(--color-accent); }
+    .alert-title { font-size: 13px; font-weight: 600; color: var(--color-text); margin-bottom: 2px; }
+    .alert-body { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+    .alert-close { background: none; border: none; cursor: pointer; color: var(--color-text-tertiary); font-size: 14px; padding: 0; line-height: 1; margin-left: auto; }
+
+    /* ── Tooltip ── */
+    .tooltip-wrap { position: relative; display: inline-flex; }
+    .tooltip-content {
+      display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+      background: var(--color-text); color: #fff; padding: 4px 8px; border-radius: 5px;
+      font-size: 11px; white-space: nowrap; box-shadow: var(--shadow-lg); pointer-events: none; z-index: 10;
+    }
+    .tooltip-content::after {
+      content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+      border-left: 4px solid transparent; border-right: 4px solid transparent;
+      border-top: 4px solid var(--color-text);
+    }
+    .tooltip-wrap:hover .tooltip-content { display: block; }
+
+    /* ── Avatar ── */
+    .avatar {
+      border-radius: 50%; background: var(--color-accent-subtle);
+      border: 1px solid var(--color-accent-border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 600; color: var(--color-accent); flex-shrink: 0;
+    }
+    .avatar-24 { width: 24px; height: 24px; font-size: 8px; }
+    .avatar-28 { width: 28px; height: 28px; font-size: 9px; }
+    .avatar-32 { width: 32px; height: 32px; font-size: 11px; }
+    .avatar-40 { width: 40px; height: 40px; font-size: 14px; }
+    .avatar-group { display: flex; }
+    .avatar-group .tooltip-wrap + .tooltip-wrap { margin-left: -8px; }
+
+    /* ── Tabs ── */
+    .tabs { display: flex; border-bottom: 1px solid var(--color-border); }
+    .tab-btn {
+      padding: 8px 16px; font-size: 13px; font-weight: 400;
+      color: var(--color-text-secondary); background: none; border: none;
+      cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+      font-family: inherit; transition: all 0.12s;
+    }
+    .tab-btn.active { font-weight: 500; color: var(--color-text); border-bottom-color: var(--color-accent); }
+    .tab-panel { padding-top: 14px; font-size: 13px; color: var(--color-text-secondary); }
+
+    /* ── Segmented ── */
+    .segmented { display: inline-flex; background: var(--color-bg-muted); border: 1px solid var(--color-border); border-radius: 7px; padding: 3px; gap: 2px; }
+    .seg-btn {
+      padding: 5px 12px; border-radius: 5px; font-size: 12px; font-weight: 500;
+      background: transparent; color: var(--color-text-secondary);
+      border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: all 0.12s;
+    }
+    .seg-btn.active {
+      background: var(--color-bg); color: var(--color-text);
+      border-color: var(--color-border); box-shadow: var(--shadow-md);
+    }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb { display: flex; align-items: center; gap: 4px; }
+    .breadcrumb-sep { color: var(--color-text-tertiary); font-size: 11px; }
+    .breadcrumb-item { font-size: 12px; color: var(--color-text-secondary); font-weight: 400; cursor: pointer; }
+    .breadcrumb-item.current { color: var(--color-text); font-weight: 500; cursor: default; }
+
+    /* ── Kbd ── */
+    .kbd {
+      display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 4px;
+      font-size: 11px; font-weight: 500; background: var(--color-bg-subtle);
+      color: var(--color-text-secondary); border: 1px solid var(--color-border);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08); font-family: inherit;
+    }
+
+    /* ── Spinner ── */
+    .spinner {
+      border-radius: 50%; border: 2px solid var(--color-border);
+      border-top-color: var(--color-accent); animation: spin 0.7s linear infinite;
+    }
+
+    /* ── Skeleton ── */
+    .skeleton {
+      background: linear-gradient(90deg, var(--color-bg-muted) 25%, var(--color-bg-subtle) 50%, var(--color-bg-muted) 75%);
+      background-size: 200% 100%; animation: shimmer 1.4s ease infinite; border-radius: 6px;
+    }
+
+    /* ── Divider ── */
+    .divider { display: flex; align-items: center; gap: 10px; }
+    .divider-line { flex: 1; height: 1px; background: var(--color-border); }
+    .divider-text { font-size: 11px; color: var(--color-text-tertiary); white-space: nowrap; }
+
+    /* ── Card footer ── */
+    .card-footer {
+      padding: 10px 16px; border-top: 1px solid var(--color-border);
+      background: var(--color-bg-subtle);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="page-title">Design System</div>
+    <div class="page-subtitle">Fog palette / Geist + Noto Sans JP</div>
+  </div>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- TOKENS -->
+  <!-- ════════════════════════════════════════ -->
+
+  <!-- ── Colors: Base ── -->
+  <div class="section">
+    <div class="section-title">Base Colors</div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-bg);"></div><div class="swatch-info"><div class="swatch-name">bg</div><div class="swatch-value">#ffffff</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-bg-subtle);"></div><div class="swatch-info"><div class="swatch-name">bg-subtle</div><div class="swatch-value">#f9f9f8</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-bg-muted);"></div><div class="swatch-info"><div class="swatch-name">bg-muted</div><div class="swatch-value">#f2f1ef</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-border);"></div><div class="swatch-info"><div class="swatch-name">border</div><div class="swatch-value">#e8e7e5</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-border-strong);"></div><div class="swatch-info"><div class="swatch-name">border-strong</div><div class="swatch-value">#d0cecc</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-text);"></div><div class="swatch-info"><div class="swatch-name">text</div><div class="swatch-value">#1a1917</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-text-secondary);"></div><div class="swatch-info"><div class="swatch-name">text-secondary</div><div class="swatch-value">#706e6b</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-text-tertiary);"></div><div class="swatch-info"><div class="swatch-name">text-tertiary</div><div class="swatch-value">#a09e9b</div></div></div>
+    </div>
+  </div>
+
+  <!-- ── Colors: Accent ── -->
+  <div class="section">
+    <div class="section-title">Accent Colors (Fog)</div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-accent);"></div><div class="swatch-info"><div class="swatch-name">accent</div><div class="swatch-value">#6e7fc4</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-accent-hover);"></div><div class="swatch-info"><div class="swatch-name">accent-hover</div><div class="swatch-value">#5768ad</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-accent-subtle);"></div><div class="swatch-info"><div class="swatch-name">accent-subtle</div><div class="swatch-value">#f4f5fb</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-accent-border);"></div><div class="swatch-info"><div class="swatch-name">accent-border</div><div class="swatch-value">#d4d8ef</div></div></div>
+    </div>
+  </div>
+
+  <!-- ── Colors: Semantic ── -->
+  <div class="section">
+    <div class="section-title">Semantic Colors</div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-success);"></div><div class="swatch-info"><div class="swatch-name">success</div><div class="swatch-value">#5c9e7e</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-success-subtle);"></div><div class="swatch-info"><div class="swatch-name">success-subtle</div><div class="swatch-value">#f3f9f6</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-success-border);"></div><div class="swatch-info"><div class="swatch-name">success-border</div><div class="swatch-value">#c1ddd1</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-warning);"></div><div class="swatch-info"><div class="swatch-name">warning</div><div class="swatch-value">#b08a3e</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-warning-subtle);"></div><div class="swatch-info"><div class="swatch-name">warning-subtle</div><div class="swatch-value">#fdf8ee</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-warning-border);"></div><div class="swatch-info"><div class="swatch-name">warning-border</div><div class="swatch-value">#e8d4a0</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-danger);"></div><div class="swatch-info"><div class="swatch-name">danger</div><div class="swatch-value">#c06060</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-danger-subtle);"></div><div class="swatch-info"><div class="swatch-name">danger-subtle</div><div class="swatch-value">#fdf3f3</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-danger-border);"></div><div class="swatch-info"><div class="swatch-name">danger-border</div><div class="swatch-value">#e8bfbf</div></div></div>
+    </div>
+  </div>
+
+  <!-- ── Colors: Chart ── -->
+  <div class="section">
+    <div class="section-title">Chart Colors</div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-blue);"></div><div class="swatch-info"><div class="swatch-name">chart-blue</div><div class="swatch-value">#6e7fc4</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-green);"></div><div class="swatch-info"><div class="swatch-name">chart-green</div><div class="swatch-value">#5c9e7e</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-amber);"></div><div class="swatch-info"><div class="swatch-name">chart-amber</div><div class="swatch-value">#b08a3e</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-red);"></div><div class="swatch-info"><div class="swatch-name">chart-red</div><div class="swatch-value">#c06060</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-purple);"></div><div class="swatch-info"><div class="swatch-name">chart-purple</div><div class="swatch-value">#9b7fc4</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-cyan);"></div><div class="swatch-info"><div class="swatch-name">chart-cyan</div><div class="swatch-value">#4a9ec4</div></div></div>
+    </div>
+  </div>
+
+  <!-- ── Typography ── -->
+  <div class="section">
+    <div class="section-title">Typography</div>
+    <div class="card">
+      <div class="card-body">
+        <div class="type-list">
+          <div class="type-item"><div class="type-label">heading-l</div><div class="type-heading-l">ページタイトル Page Title</div></div>
+          <div class="type-item"><div class="type-label">heading-m</div><div class="type-heading-m">セクション見出し Section</div></div>
+          <div class="type-item"><div class="type-label">heading-s</div><div class="type-heading-s">カードタイトル Card Title</div></div>
+          <div class="type-item"><div class="type-label">body</div><div class="type-body">本文テキスト。The quick brown fox jumps over the lazy dog.</div></div>
+          <div class="type-item"><div class="type-label">body-small</div><div class="type-body-small">補足テキスト。Secondary information goes here.</div></div>
+          <div class="type-item"><div class="type-label">label</div><div class="type-label-text">UPPERCASE ラベル</div></div>
+          <div class="type-item"><div class="type-label">mono</div><div class="type-mono">console.log("code / path / ID")</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Spacing & Radius ── -->
+  <div class="section">
+    <div class="two-col">
+      <div>
+        <div class="section-title">Spacing (4px grid)</div>
+        <div class="spacing-grid">
+          <div class="spacing-item"><div class="spacing-block" style="width:4px;height:4px;"></div><div class="spacing-label">4px</div></div>
+          <div class="spacing-item"><div class="spacing-block" style="width:8px;height:8px;"></div><div class="spacing-label">8px</div></div>
+          <div class="spacing-item"><div class="spacing-block" style="width:12px;height:12px;"></div><div class="spacing-label">12px</div></div>
+          <div class="spacing-item"><div class="spacing-block" style="width:16px;height:16px;"></div><div class="spacing-label">16px</div></div>
+          <div class="spacing-item"><div class="spacing-block" style="width:24px;height:24px;"></div><div class="spacing-label">24px</div></div>
+          <div class="spacing-item"><div class="spacing-block" style="width:32px;height:32px;"></div><div class="spacing-label">32px</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-title">Border Radius</div>
+        <div class="radius-grid">
+          <div class="radius-item"><div class="radius-block" style="border-radius:var(--radius-sm);"></div><div class="radius-label">4px sm</div></div>
+          <div class="radius-item"><div class="radius-block" style="border-radius:var(--radius-md);"></div><div class="radius-label">6px md</div></div>
+          <div class="radius-item"><div class="radius-block" style="border-radius:var(--radius-lg);"></div><div class="radius-label">8px lg</div></div>
+          <div class="radius-item"><div class="radius-block" style="border-radius:var(--radius-xl);"></div><div class="radius-label">12px xl</div></div>
+          <div class="radius-item"><div class="radius-block" style="border-radius:var(--radius-full);"></div><div class="radius-label">full</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Shadows ── -->
+  <div class="section">
+    <div class="section-title">Shadows</div>
+    <div class="shadow-grid">
+      <div class="shadow-item"><div class="shadow-block" style="box-shadow:var(--shadow-sm);"></div><div class="shadow-label">shadow-sm</div></div>
+      <div class="shadow-item"><div class="shadow-block" style="box-shadow:var(--shadow-md);"></div><div class="shadow-label">shadow-md</div></div>
+      <div class="shadow-item"><div class="shadow-block" style="box-shadow:var(--shadow-lg);"></div><div class="shadow-label">shadow-lg</div></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- UI COMPONENTS -->
+  <!-- ════════════════════════════════════════ -->
+
+  <div class="three-col">
+
+    <!-- ── Column 1 ── -->
+    <div class="stack">
+
+      <!-- Toggle -->
+      <div class="card">
+        <div class="card-header">Toggle Switch</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;color:var(--color-text);">通知を有効にする</span>
+            <button class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="toggle-knob"></div></button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;color:var(--color-text);">ダークモード</span>
+            <button class="toggle off" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="toggle-knob"></div></button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;color:var(--color-text-secondary);">無効（disabled）</span>
+            <button class="toggle on" disabled><div class="toggle-knob"></div></button>
+          </div>
+          <div class="divider"><div class="divider-line"></div><div class="divider-text">サイズ</div><div class="divider-line"></div></div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="toggle toggle-sm on" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="toggle-knob"></div></button>
+            <span style="font-size:11px;color:var(--color-text-tertiary);">sm</span>
+            <button class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="toggle-knob"></div></button>
+            <span style="font-size:11px;color:var(--color-text-tertiary);">md</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkbox -->
+      <div class="card">
+        <div class="card-header">Checkbox</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+          <label class="checkbox-wrap">
+            <div class="checkbox-box checked">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="checkbox-label">自動保存を有効にする</span>
+          </label>
+          <label class="checkbox-wrap">
+            <div class="checkbox-box"></div>
+            <span class="checkbox-label">メール通知を受け取る</span>
+          </label>
+          <label class="checkbox-wrap">
+            <div class="checkbox-box indeterminate">
+              <div style="width:8px;height:2px;background:#fff;border-radius:1px;"></div>
+            </div>
+            <span class="checkbox-label">一部選択（indeterminate）</span>
+          </label>
+          <label class="checkbox-wrap disabled">
+            <div class="checkbox-box checked">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="checkbox-label">無効（disabled）</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Radio -->
+      <div class="card">
+        <div class="card-header">Radio</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+          <label class="radio-wrap"><div class="radio-box"></div><span class="radio-label">毎日</span></label>
+          <label class="radio-wrap"><div class="radio-box checked"><div class="radio-dot"></div></div><span class="radio-label">毎週</span></label>
+          <label class="radio-wrap"><div class="radio-box"></div><span class="radio-label">毎月</span></label>
+        </div>
+      </div>
+
+      <!-- Segmented Control -->
+      <div class="card">
+        <div class="card-header">Segmented Control</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="segmented">
+            <button class="seg-btn">日</button>
+            <button class="seg-btn active">週</button>
+            <button class="seg-btn">月</button>
+          </div>
+          <div class="segmented">
+            <button class="seg-btn">Day</button>
+            <button class="seg-btn active">Week</button>
+            <button class="seg-btn">Month</button>
+            <button class="seg-btn">Year</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="card">
+        <div class="card-header">Tabs</div>
+        <div class="card-body">
+          <div class="tabs">
+            <button class="tab-btn active">概要</button>
+            <button class="tab-btn">ファイル</button>
+            <button class="tab-btn">設定</button>
+          </div>
+          <div class="tab-panel">概要パネルのコンテンツ</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Column 2 ── -->
+    <div class="stack">
+
+      <!-- Slider -->
+      <div class="card">
+        <div class="card-header">Slider</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:20px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <span style="font-size:12px;font-weight:500;color:var(--color-text-secondary);">ストレージ上限</span>
+              <span style="font-size:11px;color:var(--color-text-tertiary);" id="slider1-val">42%</span>
+            </div>
+            <div class="slider-wrap">
+              <div class="slider-track">
+                <div class="slider-fill" id="slider1-fill" style="width:42%;"></div>
+              </div>
+              <div class="slider-thumb" id="slider1-thumb" style="left:calc(42% - 8px);"></div>
+              <input class="slider-input" type="range" min="0" max="100" value="42" oninput="updateSlider('slider1',this.value,'%')">
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <span style="font-size:12px;font-weight:500;color:var(--color-text-secondary);">転送レート制限</span>
+              <span style="font-size:11px;color:var(--color-text-tertiary);" id="slider2-val">75 GB</span>
+            </div>
+            <div class="slider-wrap">
+              <div class="slider-track">
+                <div class="slider-fill" id="slider2-fill" style="width:37.5%;"></div>
+              </div>
+              <div class="slider-thumb" id="slider2-thumb" style="left:calc(37.5% - 8px);"></div>
+              <input class="slider-input" type="range" min="0" max="200" value="75" oninput="updateSlider('slider2',this.value,' GB',200)">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="card">
+        <div class="card-header">Progress</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <div class="progress-label"><span style="color:var(--color-text-secondary);">ストレージ使用量</span><span style="color:var(--color-text-tertiary);font-variant-numeric:tabular-nums;">42%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:42%;background:var(--color-accent);"></div></div>
+          </div>
+          <div>
+            <div class="progress-label"><span style="color:var(--color-text-secondary);">アップロード進捗</span><span style="color:var(--color-text-tertiary);font-variant-numeric:tabular-nums;">65%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:65%;background:var(--color-success);"></div></div>
+          </div>
+          <div>
+            <div class="progress-label"><span style="color:var(--color-text-secondary);">CPU使用率</span><span style="color:var(--color-text-tertiary);font-variant-numeric:tabular-nums;">38%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:38%;background:var(--color-warning);"></div></div>
+          </div>
+          <div>
+            <div class="progress-label"><span style="color:var(--color-text-secondary);">メモリ使用率</span><span style="color:var(--color-text-tertiary);font-variant-numeric:tabular-nums;">88%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:88%;background:var(--color-danger);"></div></div>
+          </div>
+          <div class="divider"><div class="divider-line"></div><div class="divider-text">サイズ</div><div class="divider-line"></div></div>
+          <div class="progress-track sm"><div class="progress-fill" style="width:55%;background:var(--color-accent);"></div></div>
+          <div class="progress-track"><div class="progress-fill" style="width:55%;background:var(--color-accent);"></div></div>
+          <div class="progress-track lg"><div class="progress-fill" style="width:55%;background:var(--color-accent);"></div></div>
+        </div>
+      </div>
+
+      <!-- Input / Form -->
+      <div class="card">
+        <div class="card-header">Input / Form</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label class="form-label">ホスト名</label>
+            <input class="input" type="text" placeholder="prod-web-01">
+            <div class="form-hint">英数字とハイフンのみ</div>
+          </div>
+          <div>
+            <label class="form-label">エラー例</label>
+            <input class="input error" type="text" value="invalid">
+            <div class="form-error">この値は使用できません</div>
+          </div>
+          <div>
+            <label class="form-label">Prefix付き</label>
+            <div class="input-group">
+              <div class="input-addon input-addon-left">https://</div>
+              <input class="input" type="text" placeholder="example.com">
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Suffix付き</label>
+            <div class="input-group">
+              <input class="input" type="number" placeholder="0">
+              <div class="input-addon input-addon-right">GB</div>
+            </div>
+          </div>
+          <div>
+            <label class="form-label">無効</label>
+            <input class="input" type="text" placeholder="editing disabled" disabled style="background:var(--color-bg-subtle);cursor:not-allowed;">
+          </div>
+          <div>
+            <label class="form-label">インスタンスタイプ</label>
+            <div class="select-wrap">
+              <select class="select">
+                <option>Small (2 vCPU / 4 GB)</option>
+                <option>Medium (4 vCPU / 8 GB)</option>
+                <option>Large (8 vCPU / 16 GB)</option>
+              </select>
+              <div class="select-arrow">&#9660;</div>
+            </div>
+          </div>
+          <div>
+            <label class="form-label">メモ</label>
+            <textarea class="textarea" rows="3" placeholder="任意のメモを入力…"></textarea>
+            <div class="form-hint">Markdown対応</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Column 3 ── -->
+    <div class="stack">
+
+      <!-- Buttons -->
+      <div class="card">
+        <div class="card-header">Buttons</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-secondary">Secondary</button>
+            <button class="btn btn-ghost">Ghost</button>
+            <button class="btn btn-outline">Outline</button>
+            <button class="btn btn-danger">Danger</button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-primary btn-sm">Small</button>
+            <button class="btn btn-primary">Medium</button>
+            <button class="btn btn-primary btn-lg">Large</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-primary">&#8593; アップロード</button>
+            <button class="btn btn-secondary">&#8853; 追加</button>
+            <button class="btn btn-primary" disabled>Disabled</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badge / Tag -->
+      <div class="card">
+        <div class="card-header">Badge / Tag</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-default">Default</span>
+            <span class="badge badge-success">Active</span>
+            <span class="badge badge-warning">Syncing</span>
+            <span class="badge badge-danger">Error</span>
+            <span class="badge badge-accent">Info</span>
+          </div>
+          <div class="divider"><div class="divider-line"></div><div class="divider-text">タグ（クローズ可）</div><div class="divider-line"></div></div>
+          <div id="tags-container" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="tag tag-accent">Palmux <button class="tag-close" onclick="this.parentElement.remove();">&times;</button></span>
+            <span class="tag tag-accent">React <button class="tag-close" onclick="this.parentElement.remove();">&times;</button></span>
+            <span class="tag tag-accent">Go <button class="tag-close" onclick="this.parentElement.remove();">&times;</button></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alert -->
+      <div class="card">
+        <div class="card-header">Alert / Banner</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="alert alert-accent">
+            <span class="alert-icon">&#10022;</span>
+            <div style="flex:1;"><div class="alert-title">アップデート利用可能</div><div class="alert-body">バージョン 2.1.0 がリリースされました。</div></div>
+            <button class="alert-close" onclick="this.closest('.alert').remove();">&times;</button>
+          </div>
+          <div class="alert alert-success">
+            <span class="alert-icon">&#10003;</span>
+            <div style="flex:1;"><div class="alert-title">保存しました</div><div class="alert-body">設定が正常に保存されました。</div></div>
+            <button class="alert-close" onclick="this.closest('.alert').remove();">&times;</button>
+          </div>
+          <div class="alert alert-warning">
+            <span class="alert-icon">&#9888;</span>
+            <div style="flex:1;"><div class="alert-title">容量不足</div><div class="alert-body">ストレージが 80% を超えています。</div></div>
+            <button class="alert-close" onclick="this.closest('.alert').remove();">&times;</button>
+          </div>
+          <div class="alert alert-danger">
+            <span class="alert-icon">&#10005;</span>
+            <div style="flex:1;"><div class="alert-title">接続エラー</div><div class="alert-body">サーバーへの接続が失敗しました。</div></div>
+            <button class="alert-close" onclick="this.closest('.alert').remove();">&times;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Misc -->
+      <div class="card">
+        <div class="card-header">Misc</div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+
+          <!-- Avatar -->
+          <div>
+            <div class="form-label" style="margin-bottom:8px;">Avatar</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="avatar avatar-24">TJ</div>
+              <div class="avatar avatar-32">TJ</div>
+              <div class="avatar avatar-40">TJ</div>
+              <div class="avatar-group">
+                <div class="tooltip-wrap"><div class="avatar avatar-28">AC</div><div class="tooltip-content">Alice Chen</div></div>
+                <div class="tooltip-wrap"><div class="avatar avatar-28">BT</div><div class="tooltip-content">Bob Tanaka</div></div>
+                <div class="tooltip-wrap"><div class="avatar avatar-28">CK</div><div class="tooltip-content">Carol Kim</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"><div class="divider-line"></div></div>
+
+          <!-- Tooltip -->
+          <div>
+            <div class="form-label" style="margin-bottom:8px;">Tooltip（ホバーで表示）</div>
+            <div style="display:flex;gap:10px;">
+              <div class="tooltip-wrap">
+                <button class="btn btn-secondary btn-sm">コピー</button>
+                <div class="tooltip-content">クリックしてコピー</div>
+              </div>
+              <div class="tooltip-wrap">
+                <button class="btn btn-danger btn-sm">削除</button>
+                <div class="tooltip-content">削除は取り消せません</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"><div class="divider-line"></div></div>
+
+          <!-- Breadcrumb -->
+          <div>
+            <div class="form-label" style="margin-bottom:8px;">Breadcrumb</div>
+            <div class="breadcrumb">
+              <span class="breadcrumb-item">ホーム</span>
+              <span class="breadcrumb-sep">/</span>
+              <span class="breadcrumb-item">プロジェクト</span>
+              <span class="breadcrumb-sep">/</span>
+              <span class="breadcrumb-item">Palmux</span>
+              <span class="breadcrumb-sep">/</span>
+              <span class="breadcrumb-item current">設定</span>
+            </div>
+          </div>
+
+          <div class="divider"><div class="divider-line"></div></div>
+
+          <!-- Kbd -->
+          <div>
+            <div class="form-label" style="margin-bottom:8px;">Keyboard Shortcut</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="kbd">&#8984;</span><span class="kbd">K</span>
+              <span style="font-size:11px;color:var(--color-text-tertiary);">検索</span>
+              <span style="color:var(--color-border);"> | </span>
+              <span class="kbd">&#8984;</span><span class="kbd">S</span>
+              <span style="font-size:11px;color:var(--color-text-tertiary);">保存</span>
+            </div>
+          </div>
+
+          <div class="divider"><div class="divider-line"></div></div>
+
+          <!-- Spinner -->
+          <div>
+            <div class="form-label" style="margin-bottom:8px;">Spinner</div>
+            <div style="display:flex;gap:14px;align-items:center;">
+              <div class="spinner" style="width:14px;height:14px;"></div>
+              <div class="spinner" style="width:20px;height:20px;"></div>
+              <div class="spinner" style="width:28px;height:28px;"></div>
+              <div class="spinner" style="width:20px;height:20px;border-top-color:var(--color-success);"></div>
+              <div class="spinner" style="width:20px;height:20px;border-top-color:var(--color-danger);"></div>
+            </div>
+          </div>
+
+          <div class="divider"><div class="divider-line"></div></div>
+
+          <!-- Skeleton -->
+          <div>
+            <div class="form-label" style="margin-bottom:8px;">Skeleton</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="skeleton" style="height:14px;width:60%;"></div>
+              <div class="skeleton" style="height:11px;width:90%;"></div>
+              <div class="skeleton" style="height:11px;width:75%;"></div>
+              <div class="skeleton" style="height:32px;border-radius:8px;"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ── Divider ── -->
+  <div class="section" style="margin-top:var(--space-6);">
+    <div class="section-title">Divider</div>
+    <div class="card">
+      <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="divider"><div class="divider-line"></div></div>
+        <div class="divider"><div class="divider-line"></div><div class="divider-text">ラベル付き</div><div class="divider-line"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Card / Panel ── -->
+  <div class="section">
+    <div class="section-title">Card / Panel</div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">Card Header</div>
+        <div class="card-body">
+          <p style="margin:0;font-size:13px;color:var(--color-text-secondary);">
+            カード本文。背景は <code style="font-family:var(--font-mono);font-size:12px;">--color-bg</code>、
+            ボーダーは <code style="font-family:var(--font-mono);font-size:12px;">--color-border</code>、
+            角丸 8px、シャドウ shadow-md。
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">フッター付きカード</div>
+        <div class="card-body">
+          <p style="margin:0;font-size:13px;color:var(--color-text-secondary);">
+            ヘッダー・ボディ・フッターを持つカード。
+          </p>
+        </div>
+        <div class="card-footer" style="display:flex;gap:8px;">
+          <button class="btn btn-primary btn-sm">保存</button>
+          <button class="btn btn-secondary btn-sm">キャンセル</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Table ── -->
+  <div class="section">
+    <div class="section-title">Table</div>
+    <div class="card" style="overflow:auto;">
+      <table class="table">
+        <thead>
+          <tr><th>NAME</th><th>STATUS</th><th>ROLE</th><th>UPDATED</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>サーバー A</td><td><span class="badge badge-success">Running</span></td><td>API</td><td>2 分前</td></tr>
+          <tr><td>サーバー B</td><td><span class="badge badge-warning">Degraded</span></td><td>Worker</td><td>15 分前</td></tr>
+          <tr><td>サーバー C</td><td><span class="badge badge-danger">Down</span></td><td>Database</td><td>1 時間前</td></tr>
+          <tr><td>サーバー D</td><td><span class="badge badge-success">Running</span></td><td>Frontend</td><td>5 分前</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function updateSlider(id, value, unit, max) {
+      max = max || 100;
+      var pct = (value / max) * 100;
+      document.getElementById(id + '-fill').style.width = pct + '%';
+      document.getElementById(id + '-thumb').style.left = 'calc(' + pct + '% - 8px)';
+      document.getElementById(id + '-val').textContent = value + unit;
+    }
+  </script>
+
+</body>
+</html>
