@@ -448,6 +448,34 @@
       background: var(--color-accent); color: #fff;
     }
 
+    /* ── Dropdown Menu ── */
+    .dropdown-wrap { position: relative; display: inline-flex; }
+    .dropdown-menu {
+      display: none; position: absolute; top: calc(100% + 6px); right: 0;
+      min-width: 200px; padding: 4px;
+      background: var(--color-bg); border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+      z-index: 50;
+    }
+    .dropdown-wrap.open .dropdown-menu { display: block; }
+    .dropdown-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: var(--radius-md); font-size: 13px;
+      color: var(--color-text-secondary); cursor: pointer; transition: all 0.1s;
+      border: none; background: none; width: 100%; text-align: left; font-family: inherit;
+    }
+    .dropdown-item:hover { background: var(--color-bg-muted); color: var(--color-text); }
+    .dropdown-item-icon { width: 16px; text-align: center; font-size: 14px; flex-shrink: 0; }
+    .dropdown-item-danger { color: var(--color-danger); }
+    .dropdown-item-danger:hover { background: var(--color-danger-subtle); color: var(--color-danger); }
+    .dropdown-divider { height: 1px; background: var(--color-border); margin: 4px 0; }
+    .dropdown-header {
+      padding: 8px 10px; display: flex; align-items: center; gap: 10px;
+    }
+    .dropdown-header-info { display: flex; flex-direction: column; }
+    .dropdown-header-name { font-size: 13px; font-weight: 600; color: var(--color-text); }
+    .dropdown-header-email { font-size: 11px; color: var(--color-text-tertiary); }
+
     /* ── Dark Mode Toggle ── */
     .dark-toggle {
       display: inline-flex; align-items: center; gap: 6px;
@@ -1038,9 +1066,29 @@
           &#128276;
           <span class="app-header-badge-dot"></span>
         </button>
-        <div class="tooltip-wrap">
-          <div class="avatar avatar-28">TJ</div>
-          <div class="tooltip-content">TJSTKM</div>
+        <div class="dropdown-wrap" id="account-dropdown">
+          <div class="avatar avatar-28" style="cursor:pointer;" onclick="toggleDropdown('account-dropdown')">TJ</div>
+          <div class="dropdown-menu">
+            <div class="dropdown-header">
+              <div class="avatar avatar-32">TJ</div>
+              <div class="dropdown-header-info">
+                <span class="dropdown-header-name">TJSTKM</span>
+                <span class="dropdown-header-email">tj@example.com</span>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item"><span class="dropdown-item-icon">&#128100;</span>プロフィール</button>
+            <button class="dropdown-item"><span class="dropdown-item-icon">&#9881;</span>アカウント設定</button>
+            <button class="dropdown-item"><span class="dropdown-item-icon">&#128273;</span>API キー</button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item"><span class="dropdown-item-icon">&#128230;</span>Palmux<span style="margin-left:auto;font-size:10px;color:var(--color-text-tertiary);">&#10003;</span></button>
+            <button class="dropdown-item"><span class="dropdown-item-icon">&#128230;</span>Fileshelf</button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item"><span class="dropdown-item-icon">&#128196;</span>ドキュメント</button>
+            <button class="dropdown-item"><span class="dropdown-item-icon">&#128172;</span>フィードバック</button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item dropdown-item-danger"><span class="dropdown-item-icon">&#9211;</span>ログアウト</button>
+          </div>
         </div>
       </div>
 
@@ -1068,6 +1116,37 @@
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- ── Dropdown Menu ── -->
+  <div class="section">
+    <div class="section-title">Dropdown Menu</div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">Basic</div>
+        <div class="card-body">
+          <div class="dropdown-wrap" id="dropdown-basic">
+            <button class="btn btn-secondary btn-sm" onclick="toggleDropdown('dropdown-basic')">メニューを開く &#9662;</button>
+            <div class="dropdown-menu" style="left:0;right:auto;">
+              <button class="dropdown-item"><span class="dropdown-item-icon">&#9998;</span>編集</button>
+              <button class="dropdown-item"><span class="dropdown-item-icon">&#128203;</span>複製</button>
+              <button class="dropdown-item"><span class="dropdown-item-icon">&#128194;</span>移動</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item dropdown-item-danger"><span class="dropdown-item-icon">&#128465;</span>削除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">Account (in header above)</div>
+        <div class="card-body">
+          <p style="margin:0;font-size:12px;color:var(--color-text-secondary);">
+            上のヘッダーのアバターアイコンをクリックすると、アカウントメニューが表示されます。
+            プロフィール・設定・プロジェクト切替・ログアウトを含みます。
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1723,6 +1802,20 @@
 
     // Default: Meta Blue, Light
     switchPalette('meta');
+
+    function toggleDropdown(id) {
+      var wrap = document.getElementById(id);
+      var wasOpen = wrap.classList.contains('open');
+      // close all
+      document.querySelectorAll('.dropdown-wrap.open').forEach(function(d) { d.classList.remove('open'); });
+      if (!wasOpen) wrap.classList.add('open');
+    }
+    // Close dropdown on outside click
+    document.addEventListener('click', function(e) {
+      document.querySelectorAll('.dropdown-wrap.open').forEach(function(d) {
+        if (!d.contains(e.target)) d.classList.remove('open');
+      });
+    });
 
     function toggleBranch(el) {
       var chevron = el.querySelector('.tree-chevron');
