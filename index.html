@@ -311,13 +311,45 @@
       padding: 10px 16px; border-top: 1px solid var(--color-border);
       background: var(--color-bg-subtle);
     }
+
+    /* ── Palette Switcher ── */
+    .palette-switcher {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--color-bg-muted); padding: 10px 0 10px;
+      margin-bottom: var(--space-4);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .palette-switcher-label {
+      font-size: 11px; font-weight: 600; color: var(--color-text-tertiary);
+      letter-spacing: 0.05em; text-transform: uppercase; margin-right: 4px;
+      white-space: nowrap;
+    }
+    .palette-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: var(--radius-md); font-size: 12px; font-weight: 500;
+      border: 1px solid var(--color-border); background: var(--color-bg);
+      color: var(--color-text-secondary); cursor: pointer; font-family: inherit;
+      transition: all 0.15s; white-space: nowrap;
+    }
+    .palette-chip:hover { background: var(--color-bg-subtle); }
+    .palette-chip.active {
+      color: #fff; border-color: transparent;
+    }
+    .palette-chip .chip-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
 
   <div class="page-header">
     <div class="page-title">Design System</div>
-    <div class="page-subtitle">Fog palette / Geist + Noto Sans JP</div>
+    <div class="page-subtitle" id="palette-desc">Fog palette / Geist + Noto Sans JP</div>
+  </div>
+
+  <!-- ── Palette Switcher ── -->
+  <div class="palette-switcher" id="palette-switcher">
+    <span class="palette-switcher-label">Palette</span>
   </div>
 
   <!-- ════════════════════════════════════════ -->
@@ -328,25 +360,25 @@
   <div class="section">
     <div class="section-title">Base Colors</div>
     <div class="swatch-grid">
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-bg);"></div><div class="swatch-info"><div class="swatch-name">bg</div><div class="swatch-value">#ffffff</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-bg-subtle);"></div><div class="swatch-info"><div class="swatch-name">bg-subtle</div><div class="swatch-value">#f9f9f8</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-bg-muted);"></div><div class="swatch-info"><div class="swatch-name">bg-muted</div><div class="swatch-value">#f2f1ef</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-border);"></div><div class="swatch-info"><div class="swatch-name">border</div><div class="swatch-value">#e8e7e5</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-border-strong);"></div><div class="swatch-info"><div class="swatch-name">border-strong</div><div class="swatch-value">#d0cecc</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-text);"></div><div class="swatch-info"><div class="swatch-name">text</div><div class="swatch-value">#1a1917</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-text-secondary);"></div><div class="swatch-info"><div class="swatch-name">text-secondary</div><div class="swatch-value">#706e6b</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-text-tertiary);"></div><div class="swatch-info"><div class="swatch-name">text-tertiary</div><div class="swatch-value">#a09e9b</div></div></div>
+      <div class="swatch" data-swatch="bg"><div class="swatch-color" style="background: var(--color-bg);"></div><div class="swatch-info"><div class="swatch-name">bg</div><div class="swatch-value">#ffffff</div></div></div>
+      <div class="swatch" data-swatch="bgSubtle"><div class="swatch-color" style="background: var(--color-bg-subtle);"></div><div class="swatch-info"><div class="swatch-name">bg-subtle</div><div class="swatch-value">#f9f9f8</div></div></div>
+      <div class="swatch" data-swatch="bgMuted"><div class="swatch-color" style="background: var(--color-bg-muted);"></div><div class="swatch-info"><div class="swatch-name">bg-muted</div><div class="swatch-value">#f2f1ef</div></div></div>
+      <div class="swatch" data-swatch="border"><div class="swatch-color" style="background: var(--color-border);"></div><div class="swatch-info"><div class="swatch-name">border</div><div class="swatch-value">#e8e7e5</div></div></div>
+      <div class="swatch" data-swatch="borderStrong"><div class="swatch-color" style="background: var(--color-border-strong);"></div><div class="swatch-info"><div class="swatch-name">border-strong</div><div class="swatch-value">#d0cecc</div></div></div>
+      <div class="swatch" data-swatch="text"><div class="swatch-color" style="background: var(--color-text);"></div><div class="swatch-info"><div class="swatch-name">text</div><div class="swatch-value">#1a1917</div></div></div>
+      <div class="swatch" data-swatch="textSecondary"><div class="swatch-color" style="background: var(--color-text-secondary);"></div><div class="swatch-info"><div class="swatch-name">text-secondary</div><div class="swatch-value">#706e6b</div></div></div>
+      <div class="swatch" data-swatch="textTertiary"><div class="swatch-color" style="background: var(--color-text-tertiary);"></div><div class="swatch-info"><div class="swatch-name">text-tertiary</div><div class="swatch-value">#a09e9b</div></div></div>
     </div>
   </div>
 
   <!-- ── Colors: Accent ── -->
   <div class="section">
-    <div class="section-title">Accent Colors (Fog)</div>
+    <div class="section-title">Accent Colors</div>
     <div class="swatch-grid">
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-accent);"></div><div class="swatch-info"><div class="swatch-name">accent</div><div class="swatch-value">#6e7fc4</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-accent-hover);"></div><div class="swatch-info"><div class="swatch-name">accent-hover</div><div class="swatch-value">#5768ad</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-accent-subtle);"></div><div class="swatch-info"><div class="swatch-name">accent-subtle</div><div class="swatch-value">#f4f5fb</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-accent-border);"></div><div class="swatch-info"><div class="swatch-name">accent-border</div><div class="swatch-value">#d4d8ef</div></div></div>
+      <div class="swatch" data-swatch="accent"><div class="swatch-color" style="background: var(--color-accent);"></div><div class="swatch-info"><div class="swatch-name">accent</div><div class="swatch-value">#6e7fc4</div></div></div>
+      <div class="swatch" data-swatch="accentHover"><div class="swatch-color" style="background: var(--color-accent-hover);"></div><div class="swatch-info"><div class="swatch-name">accent-hover</div><div class="swatch-value">#5768ad</div></div></div>
+      <div class="swatch" data-swatch="accentSubtle"><div class="swatch-color" style="background: var(--color-accent-subtle);"></div><div class="swatch-info"><div class="swatch-name">accent-subtle</div><div class="swatch-value">#f4f5fb</div></div></div>
+      <div class="swatch" data-swatch="accentBorder"><div class="swatch-color" style="background: var(--color-accent-border);"></div><div class="swatch-info"><div class="swatch-name">accent-border</div><div class="swatch-value">#d4d8ef</div></div></div>
     </div>
   </div>
 
@@ -354,15 +386,15 @@
   <div class="section">
     <div class="section-title">Semantic Colors</div>
     <div class="swatch-grid">
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-success);"></div><div class="swatch-info"><div class="swatch-name">success</div><div class="swatch-value">#5c9e7e</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-success-subtle);"></div><div class="swatch-info"><div class="swatch-name">success-subtle</div><div class="swatch-value">#f3f9f6</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-success-border);"></div><div class="swatch-info"><div class="swatch-name">success-border</div><div class="swatch-value">#c1ddd1</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-warning);"></div><div class="swatch-info"><div class="swatch-name">warning</div><div class="swatch-value">#b08a3e</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-warning-subtle);"></div><div class="swatch-info"><div class="swatch-name">warning-subtle</div><div class="swatch-value">#fdf8ee</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-warning-border);"></div><div class="swatch-info"><div class="swatch-name">warning-border</div><div class="swatch-value">#e8d4a0</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-danger);"></div><div class="swatch-info"><div class="swatch-name">danger</div><div class="swatch-value">#c06060</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-danger-subtle);"></div><div class="swatch-info"><div class="swatch-name">danger-subtle</div><div class="swatch-value">#fdf3f3</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-danger-border);"></div><div class="swatch-info"><div class="swatch-name">danger-border</div><div class="swatch-value">#e8bfbf</div></div></div>
+      <div class="swatch" data-swatch="success"><div class="swatch-color" style="background: var(--color-success);"></div><div class="swatch-info"><div class="swatch-name">success</div><div class="swatch-value">#5c9e7e</div></div></div>
+      <div class="swatch" data-swatch="successSubtle"><div class="swatch-color" style="background: var(--color-success-subtle);"></div><div class="swatch-info"><div class="swatch-name">success-subtle</div><div class="swatch-value">#f3f9f6</div></div></div>
+      <div class="swatch" data-swatch="successBorder"><div class="swatch-color" style="background: var(--color-success-border);"></div><div class="swatch-info"><div class="swatch-name">success-border</div><div class="swatch-value">#c1ddd1</div></div></div>
+      <div class="swatch" data-swatch="warning"><div class="swatch-color" style="background: var(--color-warning);"></div><div class="swatch-info"><div class="swatch-name">warning</div><div class="swatch-value">#b08a3e</div></div></div>
+      <div class="swatch" data-swatch="warningSubtle"><div class="swatch-color" style="background: var(--color-warning-subtle);"></div><div class="swatch-info"><div class="swatch-name">warning-subtle</div><div class="swatch-value">#fdf8ee</div></div></div>
+      <div class="swatch" data-swatch="warningBorder"><div class="swatch-color" style="background: var(--color-warning-border);"></div><div class="swatch-info"><div class="swatch-name">warning-border</div><div class="swatch-value">#e8d4a0</div></div></div>
+      <div class="swatch" data-swatch="danger"><div class="swatch-color" style="background: var(--color-danger);"></div><div class="swatch-info"><div class="swatch-name">danger</div><div class="swatch-value">#c06060</div></div></div>
+      <div class="swatch" data-swatch="dangerSubtle"><div class="swatch-color" style="background: var(--color-danger-subtle);"></div><div class="swatch-info"><div class="swatch-name">danger-subtle</div><div class="swatch-value">#fdf3f3</div></div></div>
+      <div class="swatch" data-swatch="dangerBorder"><div class="swatch-color" style="background: var(--color-danger-border);"></div><div class="swatch-info"><div class="swatch-name">danger-border</div><div class="swatch-value">#e8bfbf</div></div></div>
     </div>
   </div>
 
@@ -370,10 +402,10 @@
   <div class="section">
     <div class="section-title">Chart Colors</div>
     <div class="swatch-grid">
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-blue);"></div><div class="swatch-info"><div class="swatch-name">chart-blue</div><div class="swatch-value">#6e7fc4</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-green);"></div><div class="swatch-info"><div class="swatch-name">chart-green</div><div class="swatch-value">#5c9e7e</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-amber);"></div><div class="swatch-info"><div class="swatch-name">chart-amber</div><div class="swatch-value">#b08a3e</div></div></div>
-      <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-red);"></div><div class="swatch-info"><div class="swatch-name">chart-red</div><div class="swatch-value">#c06060</div></div></div>
+      <div class="swatch" data-swatch="accent"><div class="swatch-color" style="background: var(--color-chart-blue);"></div><div class="swatch-info"><div class="swatch-name">chart-blue (= accent)</div><div class="swatch-value">#6e7fc4</div></div></div>
+      <div class="swatch" data-swatch="success"><div class="swatch-color" style="background: var(--color-chart-green);"></div><div class="swatch-info"><div class="swatch-name">chart-green (= success)</div><div class="swatch-value">#5c9e7e</div></div></div>
+      <div class="swatch" data-swatch="warning"><div class="swatch-color" style="background: var(--color-chart-amber);"></div><div class="swatch-info"><div class="swatch-name">chart-amber (= warning)</div><div class="swatch-value">#b08a3e</div></div></div>
+      <div class="swatch" data-swatch="danger"><div class="swatch-color" style="background: var(--color-chart-red);"></div><div class="swatch-info"><div class="swatch-name">chart-red (= danger)</div><div class="swatch-value">#c06060</div></div></div>
       <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-purple);"></div><div class="swatch-info"><div class="swatch-name">chart-purple</div><div class="swatch-value">#9b7fc4</div></div></div>
       <div class="swatch"><div class="swatch-color" style="background: var(--color-chart-cyan);"></div><div class="swatch-info"><div class="swatch-name">chart-cyan</div><div class="swatch-value">#4a9ec4</div></div></div>
     </div>
@@ -891,6 +923,131 @@
   </div>
 
   <script>
+    var palettes = {
+      indigo: {
+        name: 'Indigo', desc: 'Indigo — シャープ・モダン',
+        bg: '#ffffff', bgSubtle: '#f8f9fc', bgMuted: '#f0f1f5',
+        border: '#e2e4ec', borderStrong: '#c8ccd8',
+        text: '#1a1b2e', textSecondary: '#5c5f7a', textTertiary: '#9295aa',
+        accent: '#4f6ee6', accentHover: '#3d5bd4', accentSubtle: '#eef1fd', accentBorder: '#bcc6f0',
+        success: '#2e9e6e', successSubtle: '#ebf7f2', successBorder: '#a0d8c0',
+        warning: '#d4940a', warningSubtle: '#fdf4dc', warningBorder: '#e8cc70',
+        danger: '#dc4444', dangerSubtle: '#fdecec', dangerBorder: '#e8a0a0',
+      },
+      google: {
+        name: 'Google Blue', desc: 'Google Blue — Material Design',
+        bg: '#ffffff', bgSubtle: '#f8f9fa', bgMuted: '#f1f3f4',
+        border: '#dadce0', borderStrong: '#bdc1c6',
+        text: '#202124', textSecondary: '#5f6368', textTertiary: '#9aa0a6',
+        accent: '#1a73e8', accentHover: '#1765cc', accentSubtle: '#e8f0fe', accentBorder: '#aecbfa',
+        success: '#1e8e3e', successSubtle: '#e6f4ea', successBorder: '#a8dab5',
+        warning: '#f9ab00', warningSubtle: '#fef7e0', warningBorder: '#fde293',
+        danger: '#d93025', dangerSubtle: '#fce8e6', dangerBorder: '#f5b7b1',
+      },
+      meta: {
+        name: 'Meta Blue', desc: 'Meta Blue — Facebook/Meta',
+        bg: '#ffffff', bgSubtle: '#f5f6f7', bgMuted: '#ebedf0',
+        border: '#dddfe2', borderStrong: '#bec3c9',
+        text: '#1c1e21', textSecondary: '#606770', textTertiary: '#8a8d91',
+        accent: '#1877f2', accentHover: '#1466d4', accentSubtle: '#e7f3ff', accentBorder: '#a3d0fb',
+        success: '#31a24c', successSubtle: '#e9f7ed', successBorder: '#a8dbb5',
+        warning: '#f0960a', warningSubtle: '#fef4dc', warningBorder: '#fad980',
+        danger: '#e4363a', dangerSubtle: '#fdebeb', dangerBorder: '#f5aaac',
+      },
+      vmware: {
+        name: 'VMware', desc: 'VMware — Clarity Design',
+        bg: '#ffffff', bgSubtle: '#fafafa', bgMuted: '#eeeeee',
+        border: '#d7d7d7', borderStrong: '#b3b3b3',
+        text: '#313131', textSecondary: '#565656', textTertiary: '#9a9a9a',
+        accent: '#0079b8', accentHover: '#006a9e', accentSubtle: '#e1f1f6', accentBorder: '#89cbdf',
+        success: '#318700', successSubtle: '#dff0d0', successBorder: '#a6d98a',
+        warning: '#efc006', warningSubtle: '#fefbe0', warningBorder: '#f5e580',
+        danger: '#c92100', dangerSubtle: '#f5dbd9', dangerBorder: '#ebaa9e',
+      },
+    };
+
+    var swatchMap = {
+      bg:             { name: 'bg',              varName: '--color-bg' },
+      bgSubtle:       { name: 'bg-subtle',       varName: '--color-bg-subtle' },
+      bgMuted:        { name: 'bg-muted',        varName: '--color-bg-muted' },
+      border:         { name: 'border',          varName: '--color-border' },
+      borderStrong:   { name: 'border-strong',   varName: '--color-border-strong' },
+      text:           { name: 'text',            varName: '--color-text' },
+      textSecondary:  { name: 'text-secondary',  varName: '--color-text-secondary' },
+      textTertiary:   { name: 'text-tertiary',   varName: '--color-text-tertiary' },
+      accent:         { name: 'accent',          varName: '--color-accent' },
+      accentHover:    { name: 'accent-hover',    varName: '--color-accent-hover' },
+      accentSubtle:   { name: 'accent-subtle',   varName: '--color-accent-subtle' },
+      accentBorder:   { name: 'accent-border',   varName: '--color-accent-border' },
+      success:        { name: 'success',         varName: '--color-success' },
+      successSubtle:  { name: 'success-subtle',  varName: '--color-success-subtle' },
+      successBorder:  { name: 'success-border',  varName: '--color-success-border' },
+      warning:        { name: 'warning',         varName: '--color-warning' },
+      warningSubtle:  { name: 'warning-subtle',  varName: '--color-warning-subtle' },
+      warningBorder:  { name: 'warning-border',  varName: '--color-warning-border' },
+      danger:         { name: 'danger',          varName: '--color-danger' },
+      dangerSubtle:   { name: 'danger-subtle',   varName: '--color-danger-subtle' },
+      dangerBorder:   { name: 'danger-border',   varName: '--color-danger-border' },
+    };
+
+    // Build switcher buttons
+    var switcher = document.getElementById('palette-switcher');
+    Object.keys(palettes).forEach(function(id) {
+      var p = palettes[id];
+      var btn = document.createElement('button');
+      btn.className = 'palette-chip';
+      btn.dataset.palette = id;
+      btn.innerHTML = '<span class="chip-dot" style="background:' + p.accent + ';"></span>' + p.name;
+      btn.addEventListener('click', function() { switchPalette(id); });
+      switcher.appendChild(btn);
+    });
+
+    function switchPalette(id) {
+      var p = palettes[id];
+      var root = document.documentElement;
+
+      // Apply CSS variables
+      Object.keys(swatchMap).forEach(function(key) {
+        if (p[key]) root.style.setProperty(swatchMap[key].varName, p[key]);
+      });
+
+      // Also update chart colors to match
+      root.style.setProperty('--color-chart-blue', p.accent);
+      root.style.setProperty('--color-chart-green', p.success);
+      root.style.setProperty('--color-chart-amber', p.warning);
+      root.style.setProperty('--color-chart-red', p.danger);
+
+      // Update swatch display values
+      document.querySelectorAll('[data-swatch]').forEach(function(el) {
+        var key = el.dataset.swatch;
+        if (p[key]) {
+          var colorEl = el.querySelector('.swatch-color');
+          var valueEl = el.querySelector('.swatch-value');
+          if (colorEl) colorEl.style.background = p[key];
+          if (valueEl) valueEl.textContent = p[key];
+        }
+      });
+
+      // Update subtitle
+      document.getElementById('palette-desc').textContent = p.desc + ' / Geist + Noto Sans JP';
+
+      // Update active button
+      document.querySelectorAll('.palette-chip').forEach(function(btn) {
+        if (btn.dataset.palette === id) {
+          btn.classList.add('active');
+          btn.style.background = p.accent;
+          btn.style.borderColor = 'transparent';
+        } else {
+          btn.classList.remove('active');
+          btn.style.background = '';
+          btn.style.borderColor = '';
+        }
+      });
+    }
+
+    // Default: Meta Blue
+    switchPalette('meta');
+
     function updateSlider(id, value, unit, max) {
       max = max || 100;
       var pct = (value / max) * 100;

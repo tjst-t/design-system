@@ -1,5 +1,5 @@
 /* design-tokens.css
-   Design System — Fog palette / Geist + Noto Sans JP
+   Design System — Meta Blue palette / Geist + Noto Sans JP
    Generated for: Palmux, Fileshelf
    -------------------------------------------------- */
 
@@ -12,40 +12,40 @@
 
   /* ── Base Colors ── */
   --color-bg:              #ffffff;
-  --color-bg-subtle:       #f9f9f8;
-  --color-bg-muted:        #f2f1ef;
-  --color-border:          #e8e7e5;
-  --color-border-strong:   #d0cecc;
-  --color-text:            #1a1917;
-  --color-text-secondary:  #706e6b;
-  --color-text-tertiary:   #a09e9b;
+  --color-bg-subtle:       #f5f6f7;
+  --color-bg-muted:        #ebedf0;
+  --color-border:          #dddfe2;
+  --color-border-strong:   #bec3c9;
+  --color-text:            #1c1e21;
+  --color-text-secondary:  #606770;
+  --color-text-tertiary:   #8a8d91;
 
-  /* ── Accent (Fog) ── */
-  --color-accent:          #6e7fc4;
-  --color-accent-hover:    #5768ad;
-  --color-accent-subtle:   #f4f5fb;
-  --color-accent-border:   #d4d8ef;
+  /* ── Accent (Meta Blue) ── */
+  --color-accent:          #1877f2;
+  --color-accent-hover:    #1466d4;
+  --color-accent-subtle:   #e7f3ff;
+  --color-accent-border:   #a3d0fb;
 
   /* ── Semantic ── */
-  --color-success:         #5c9e7e;
-  --color-success-subtle:  #f3f9f6;
-  --color-success-border:  #c1ddd1;
+  --color-success:         #31a24c;
+  --color-success-subtle:  #e9f7ed;
+  --color-success-border:  #a8dbb5;
 
-  --color-warning:         #b08a3e;
-  --color-warning-subtle:  #fdf8ee;
-  --color-warning-border:  #e8d4a0;
+  --color-warning:         #f0960a;
+  --color-warning-subtle:  #fef4dc;
+  --color-warning-border:  #fad980;
 
-  --color-danger:          #c06060;
-  --color-danger-subtle:   #fdf3f3;
-  --color-danger-border:   #e8bfbf;
+  --color-danger:          #e4363a;
+  --color-danger-subtle:   #fdebeb;
+  --color-danger-border:   #f5aaac;
 
   /* ── Chart Colors ── */
-  --color-chart-blue:   #6e7fc4;
-  --color-chart-green:  #5c9e7e;
-  --color-chart-amber:  #b08a3e;
-  --color-chart-red:    #c06060;
-  --color-chart-purple: #9b7fc4;
-  --color-chart-cyan:   #4a9ec4;
+  --color-chart-blue:   #1877f2;
+  --color-chart-green:  #31a24c;
+  --color-chart-amber:  #f0960a;
+  --color-chart-red:    #e4363a;
+  --color-chart-purple: #a033ff;
+  --color-chart-cyan:   #00a3e0;
 
   /* ── Spacing (4px grid) ── */
   --space-1:  4px;
@@ -56,10 +56,10 @@
   --space-6:  32px;
 
   /* ── Border Radius ── */
-  --radius-sm:   4px;
-  --radius-md:   6px;
-  --radius-lg:   8px;
-  --radius-xl:   12px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   6px;
+  --radius-xl:   8px;
   --radius-full: 9999px;
 
   /* ── Shadows ── */

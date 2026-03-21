@@ -45,30 +45,30 @@ font-family: 'Geist', 'Noto Sans JP', system-ui, sans-serif;
 | トークン | 値 | 用途 |
 |---------|-----|------|
 | `--color-bg` | `#ffffff` | 主背景・カード |
-| `--color-bg-subtle` | `#f9f9f8` | サイドバー・ヘッダー |
-| `--color-bg-muted` | `#f2f1ef` | ページ背景 |
-| `--color-border` | `#e8e7e5` | 標準ボーダー |
-| `--color-border-strong` | `#d0cecc` | 強調ボーダー |
-| `--color-text` | `#1a1917` | 主テキスト |
-| `--color-text-secondary` | `#706e6b` | 補助テキスト |
-| `--color-text-tertiary` | `#a09e9b` | プレースホルダー・ラベル |
+| `--color-bg-subtle` | `#f5f6f7` | サイドバー・ヘッダー |
+| `--color-bg-muted` | `#ebedf0` | ページ背景 |
+| `--color-border` | `#dddfe2` | 標準ボーダー |
+| `--color-border-strong` | `#bec3c9` | 強調ボーダー |
+| `--color-text` | `#1c1e21` | 主テキスト |
+| `--color-text-secondary` | `#606770` | 補助テキスト |
+| `--color-text-tertiary` | `#8a8d91` | プレースホルダー・ラベル |
 
-### アクセントカラー（Fog パレット）
+### アクセントカラー（Meta Blue パレット）
 
 | トークン | 値 | 用途 |
 |---------|-----|------|
-| `--color-accent` | `#6e7fc4` | ボタン・リンク・フォーカス |
-| `--color-accent-hover` | `#5768ad` | ホバー状態 |
-| `--color-accent-subtle` | `#f4f5fb` | アクセント背景・フォーカスリング |
-| `--color-accent-border` | `#d4d8ef` | アクセントボーダー |
+| `--color-accent` | `#1877f2` | ボタン・リンク・フォーカス |
+| `--color-accent-hover` | `#1466d4` | ホバー状態 |
+| `--color-accent-subtle` | `#e7f3ff` | アクセント背景・フォーカスリング |
+| `--color-accent-border` | `#a3d0fb` | アクセントボーダー |
 
 ### セマンティックカラー
 
 | 状態 | メイン | Subtle背景 | ボーダー |
 |------|--------|-----------|----------|
-| success | `#5c9e7e` | `#f3f9f6` | `#c1ddd1` |
-| warning | `#b08a3e` | `#fdf8ee` | `#e8d4a0` |
-| danger  | `#c06060` | `#fdf3f3` | `#e8bfbf` |
+| success | `#31a24c` | `#e9f7ed` | `#a8dbb5` |
+| warning | `#f0960a` | `#fef4dc` | `#fad980` |
+| danger  | `#e4363a` | `#fdebeb` | `#f5aaac` |
 
 ---
 
@@ -91,11 +91,13 @@ font-family: 'Geist', 'Noto Sans JP', system-ui, sans-serif;
 
 | 名前 | 値 | 用途 |
 |------|-----|------|
-| `--radius-sm` | `4px` | バッジ・タグ・小要素 |
-| `--radius-md` | `6px` | ボタン・インプット |
-| `--radius-lg` | `8px` | カード・モーダル |
-| `--radius-xl` | `12px` | ドロップダウン・ポップオーバー |
+| `--radius-sm` | `2px` | バッジ・タグ・小要素 |
+| `--radius-md` | `4px` | ボタン・インプット |
+| `--radius-lg` | `6px` | カード・モーダル |
+| `--radius-xl` | `8px` | ドロップダウン・ポップオーバー |
 | `--radius-full` | `9999px` | アバター・ピル型バッジ |
+
+- `border-radius` を8px超にしない（カード・モーダル）
 
 ---
 
@@ -195,7 +197,7 @@ cell padding: 9px 16px
 
 - `blue`, `green`, `red` などのCSSキーワードカラーを直接使わない
 - `font-weight: 700` 以上を使わない（600まで）
-- `border-radius` を16px以上にしない（カード・モーダル）
+- `border-radius` を8px超にしない（カード・モーダル）
 - 独自カラーコード（`#3b82f6` 等）をハードコードしない → 必ずトークン参照
 - `box-shadow` を複数層重ねない（上記 shadow-* の値のみ使用）
 - Tailwindで実装する場合も、カスタムカラーはtailwind.config.jsのトークンを参照すること
@@ -210,28 +212,28 @@ cell padding: 9px 16px
 
 ## チャートカラー（recharts用）
 
-グラフ専用カラー。ベーストークンから派生した彩度を落とした系列色。
+グラフ専用カラー。セマンティックトークンと連動した系列色。
 
 | 名前 | 値 | 対応トークン | 用途例 |
 |------|-----|------------|--------|
-| `chart-blue`   | `#6e7fc4` | accent  | CPU・主系列 |
-| `chart-green`  | `#5c9e7e` | success | メモリ・成功系 |
-| `chart-amber`  | `#b08a3e` | warning | ストレージ・警告系 |
-| `chart-red`    | `#c06060` | danger  | エラー率・危険系 |
-| `chart-purple` | `#9b7fc4` | —       | ネットワーク・第5系列 |
-| `chart-cyan`   | `#4a9ec4` | —       | 第6系列 |
+| `chart-blue`   | `#1877f2` | accent  | CPU・主系列 |
+| `chart-green`  | `#31a24c` | success | メモリ・成功系 |
+| `chart-amber`  | `#f0960a` | warning | ストレージ・警告系 |
+| `chart-red`    | `#e4363a` | danger  | エラー率・危険系 |
+| `chart-purple` | `#a033ff` | —       | ネットワーク・第5系列 |
+| `chart-cyan`   | `#00a3e0` | —       | 第6系列 |
 
 ### recharts共通設定
 
 ```jsx
 // Grid
-<CartesianGrid strokeDasharray="3 3" stroke="#e8e7e5" vertical={false} />
+<CartesianGrid strokeDasharray="3 3" stroke="#dddfe2" vertical={false} />
 
 // Axis
-<XAxis tick={{ fontSize: 10, fill: "#a09e9b" }} axisLine={false} tickLine={false} />
-<YAxis tick={{ fontSize: 10, fill: "#a09e9b" }} axisLine={false} tickLine={false} />
+<XAxis tick={{ fontSize: 10, fill: "#8a8d91" }} axisLine={false} tickLine={false} />
+<YAxis tick={{ fontSize: 10, fill: "#8a8d91" }} axisLine={false} tickLine={false} />
 
-// Tooltip: background=#fff / border=1px solid #e8e7e5 / borderRadius=8px / boxShadow=shadow-md
+// Tooltip: background=#fff / border=1px solid #dddfe2 / borderRadius=6px / boxShadow=shadow-md
 
 // Line / Area
 strokeWidth={1.8}

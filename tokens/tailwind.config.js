@@ -1,5 +1,5 @@
 // tailwind.config.js — Design System tokens
-// Fog palette / Geist + Noto Sans JP
+// Meta Blue palette / Geist + Noto Sans JP
 
 module.exports = {
   content: ['./src/**/*.{js,ts,jsx,tsx}'],
@@ -8,53 +8,53 @@ module.exports = {
       colors: {
         bg: {
           DEFAULT: '#ffffff',
-          subtle:  '#f9f9f8',
-          muted:   '#f2f1ef',
+          subtle:  '#f5f6f7',
+          muted:   '#ebedf0',
         },
         border: {
-          DEFAULT: '#e8e7e5',
-          strong:  '#d0cecc',
+          DEFAULT: '#dddfe2',
+          strong:  '#bec3c9',
         },
         tx: {
-          DEFAULT:   '#1a1917',
-          secondary: '#706e6b',
-          tertiary:  '#a09e9b',
+          DEFAULT:   '#1c1e21',
+          secondary: '#606770',
+          tertiary:  '#8a8d91',
         },
         accent: {
-          DEFAULT: '#6e7fc4',
-          hover:   '#5768ad',
-          subtle:  '#f4f5fb',
-          border:  '#d4d8ef',
+          DEFAULT: '#1877f2',
+          hover:   '#1466d4',
+          subtle:  '#e7f3ff',
+          border:  '#a3d0fb',
         },
         success: {
-          DEFAULT: '#5c9e7e',
-          subtle:  '#f3f9f6',
-          border:  '#c1ddd1',
+          DEFAULT: '#31a24c',
+          subtle:  '#e9f7ed',
+          border:  '#a8dbb5',
         },
         warning: {
-          DEFAULT: '#b08a3e',
-          subtle:  '#fdf8ee',
-          border:  '#e8d4a0',
+          DEFAULT: '#f0960a',
+          subtle:  '#fef4dc',
+          border:  '#fad980',
         },
         danger: {
-          DEFAULT: '#c06060',
-          subtle:  '#fdf3f3',
-          border:  '#e8bfbf',
+          DEFAULT: '#e4363a',
+          subtle:  '#fdebeb',
+          border:  '#f5aaac',
         },
         chart: {
-          blue:   '#6e7fc4',
-          green:  '#5c9e7e',
-          amber:  '#b08a3e',
-          red:    '#c06060',
-          purple: '#9b7fc4',
-          cyan:   '#4a9ec4',
+          blue:   '#1877f2',
+          green:  '#31a24c',
+          amber:  '#f0960a',
+          red:    '#e4363a',
+          purple: '#a033ff',
+          cyan:   '#00a3e0',
         },
       },
       borderRadius: {
-        sm:   '4px',
-        md:   '6px',
-        lg:   '8px',
-        xl:   '12px',
+        sm:   '2px',
+        md:   '4px',
+        lg:   '6px',
+        xl:   '8px',
         full: '9999px',
       },
       boxShadow: {
